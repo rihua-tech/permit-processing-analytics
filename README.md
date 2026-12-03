@@ -7,13 +7,15 @@ A reproducible Data Science portfolio project using Seattle Building Permits dat
 - Regression: estimate calendar days to issuance, conditional on valid issuance within 18 calendar months of application.
 - Time-series forecasting: predict next week's Building permit application volume, regardless of issuance outcome.
 
-## Current status: Phase 1 — READY FOR REVIEW
+## Current status: Phase 1 technically approved, pending merge
 
-Phase 0 was approved and merged. Phase 1 implements reproducible cleaning, a pre-specified
-[Analysis Plan](analysis_plan.md), an executed EDA notebook, six figures, and a concise
-[findings report](reports/phase1_cleaning_eda_report.md). The Phase 1 plan remains pending technical
-review; no feature pipeline or model training has begun. Training eligibility is strictly
-`AppliedDate + 18 calendar months < T`.
+Phase 0 was approved and merged. Phase 1 completed technical review on 2026-12-03 and is
+pending merge in [PR #8](https://github.com/rihua-tech/permit-processing-analytics/pull/8).
+It includes reproducible cleaning, the approved and locked [Analysis Plan](analysis_plan.md),
+an executed EDA notebook, six figures, and the [findings report](reports/phase1_cleaning_eda_report.md).
+
+Dataset feasibility remains **CONDITIONAL GO**. Regression training eligibility is strictly
+`AppliedDate + 18 calendar months < T`. Phase 2 requires separate authorization.
 
 ## Local setup
 

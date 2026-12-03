@@ -2,7 +2,7 @@
 
 ## Authority and scope
 - Follow the approved `reference/Permit_Processing_Project_Guide_v1.2.docx` (local-only), subject to the explicit strict eligibility correction below. If the guide is unavailable, request it; do not infer missing requirements.
-- Phase 0 is approved and merged. Current authorized work: Phase 1 data cleaning, EDA, and the pending Analysis Plan only. No Phase 2 feature engineering or model training yet.
+- Phase 0 is approved and merged. Phase 1 received technical approval on 2026-12-03 and is pending merge in PR #8. Phase 2 feature engineering and model training remain unauthorized.
 - Both regression and weekly time-series forecasting are required in their designated phases. Do not expand the approved scope.
 - Keep the project professional, simple, explainable and reproducible. Do not add unapproved algorithms, infrastructure or dependencies.
 - Stop at each phase gate and obtain explicit reviewer approval before proceeding.
@@ -23,7 +23,7 @@
 - Keep functions small, import-safe and testable; use argparse, main(), schema checks and version reporting.
 - Use pinned dependencies, Ruff and pytest; CI must use synthetic fixtures and not require the raw CSV.
 - Report actual results, limitations, mismatches and blockers. If data licensing or the fundamental prediction point cannot be confirmed, report HOLD. Do not claim causal effects or established concept drift from descriptive evidence.
-- The current status is CONDITIONAL GO. Phase 0 is complete; Phase 1 remains pending technical reviewer approval, and the Analysis Plan is not locked until that approval.
+- Dataset feasibility remains CONDITIONAL GO. Phase 1 technical approval locks the Analysis Plan. Subsequent methodological changes require a documented amendment and explicit approval before implementation and before accessing final-test results.
 
 ## Git workflow
 - Work on the current phase branch. Keep diffs focused.

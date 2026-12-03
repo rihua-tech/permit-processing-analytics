@@ -1,7 +1,14 @@
 # Phase 1 Analysis Plan
 
-**Status** — This plan records the approved study design. It remains pending final technical
-review and must be locked before Phase 2 or model training begins.
+**Status** — APPROVED AND LOCKED
+
+**Approval date** — 2026-12-03
+
+**Reviewed commit** — `942d216788e6e8f14a2d3d33d5e483a0203851b7`
+
+Any subsequent methodological change requires a documented amendment and explicit approval before
+implementation and before accessing final-test results. Final-test results are reserved for
+evaluation of the locked design.
 
 ## Business questions and prediction tasks
 
@@ -121,6 +128,13 @@ days using a rule frozen before final testing. Primary evaluation is MAE in days
 secondary. Selection uses mean development-fold MAE, with fold stability and secondary metrics
 reported. Exact ties favor the simpler method. Every model is compared with Historical Median; no
 particular model is expected to win.
+
+Final regression reporting follows Guide v1.2 Section 6.3. Report MAE, RMSE, and R² alongside
+performance relative to the Historical Median baseline. Report final-test label coverage as the
+number and share of final-test study applications with eligible within-18-month labels. Analyze
+errors by permit category, using categories only for evaluation grouping in Feature Set A.
+Report model feature importance using permutation importance or tree-based feature importance,
+as appropriate.
 
 Forecasting compares only Naive (previous week), Seasonal Naive (52 weeks prior), and XGBoost with
 approved lags of 1, 2, 4, and 52 weeks, lagged recent rolling means, and known calendar features.
