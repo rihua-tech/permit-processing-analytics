@@ -1,0 +1,141 @@
+Phase 0 data audit
+Effective observation cutoff: 2026-12-01
+
+Snapshot
+file: Building_Permits_20261202.csv
+bytes: 103784673
+sha256: 5e792e68aca5440662bac3678334a3a2be782f02618a1cd1dc9602d42e0cfae4
+fingerprint_verified: True
+rows: 194564
+columns: 41
+unique_permit_numbers: 194564
+
+Versions
+python    3.12.10
+pandas      2.2.3
+numpy       2.2.6
+
+Date parsing
+                           original_missing  parse_failed  parsed
+AppliedDate                           46239             0  148325
+IssuedDate                            53036             0  141528
+ExpiresDate                           52857             0  141707
+CompletedDate                         86089             0  108475
+ReadyToIssueDate                     138367             0   56197
+InitialReviewCompleteDate            159983             0   34581
+PlanReviewCompleteDate               160480             0   34084
+
+Date validity
+missing_application                            46239
+missing_application_with_recorded_issuance      2159
+application_before_minimum                       785
+application_after_cutoff                           0
+valid_application                             147540
+missing_issuance_among_valid_applications       8924
+issuance_before_application                       11
+issuance_after_cutoff                              0
+valid_issuance                                138605
+
+Historical duration (valid issuance)
+               labels  median_days  p80_days  same_day_count  same_day_share
+all_permits  138605.0         32.0     146.0         43662.0        0.315010
+building     125897.0         29.0     136.0         41401.0        0.328848
+All permits over 1,095 days: 776
+Building by application year (observed temporal distribution shift):
+      labels  median_days  p80_days  same_day_count  same_day_share
+2005  2806.0         17.0     177.0          1138.0        0.405560
+2006  7213.0         21.0     162.0          2943.0        0.408013
+2007  6464.0         21.0     121.4          2746.0        0.424814
+2008  5439.0         14.0      83.0          2370.0        0.435742
+2009  4547.0          7.0      60.0          2197.0        0.483176
+2010  4868.0         13.0      63.0          2222.0        0.456450
+2011  5198.0         15.0      71.0          2249.0        0.432666
+2012  5444.0         20.0      84.0          2303.0        0.423035
+2013  6613.0         28.0     106.0          2487.0        0.376077
+2014  6708.0         32.5     126.0          2532.0        0.377460
+2015  7043.0         35.0     125.0          2581.0        0.366463
+2016  7332.0         34.0     138.0          2863.0        0.390480
+2017  7473.0         29.0     157.0          3081.0        0.412284
+2018  7200.0         25.0     186.0          2983.0        0.414306
+2019  6546.0         29.0     153.0          2502.0        0.382218
+2020  5398.0         47.0     204.6          1082.0        0.200445
+2021  5850.0         56.0     227.0           650.0        0.111111
+2022  5505.0         60.0     219.0           583.0        0.105904
+2023  4611.0         55.0     177.0           404.0        0.087617
+2024  5003.0         54.0     176.0           503.0        0.100540
+2025  5076.0         55.0     163.0           511.0        0.100670
+2026  3560.0         26.0      90.0           471.0        0.132303
+
+Main Building study population
+2020-01-01 through 2025-06-01 inclusive
+Applications: 31,052
+Valid issuances: 28,449
+issued_within            27387
+issued_later              1062
+invalid_issuance_date        2
+issuance_not_observed     2601
+Within-window duration:
+labels            27387.000000
+median_days          49.000000
+p80_days            172.000000
+same_day_count     3446.000000
+same_day_share        0.125826
+
+Fixed Building maturity cohort
+Applications from 2020 onward with 24 calendar months observed: 28,329
+ months  issued_within  issued_later  invalid_issuance_date  issuance_not_observed
+      6          20198          5785                      2                   2344
+     12          23828          2155                      2                   2344
+     18          24937          1046                      2                   2344
+     24          25413           570                      2                   2344
+Shares (all cohort applications):
+ months  issued_within  issued_later  invalid_issuance_date  issuance_not_observed
+      6         0.7130        0.2042                 0.0001                 0.0827
+     12         0.8411        0.0761                 0.0001                 0.0827
+     18         0.8803        0.0369                 0.0001                 0.0827
+     24         0.8971        0.0201                 0.0001                 0.0827
+
+Feature coverage (snapshot presence only)
+Denominator: all 31,052 main study applications
+                       nonempty  literal_N/A  coverage_share
+PermitClass               31052            0          1.0000
+PermitClassMapped         31052            0          1.0000
+PermitTypeDesc            31052            0          1.0000
+EstProjectCost            31052            0          1.0000
+HousingUnits              31052            0          1.0000
+HousingCategory           31052         6517          0.7901
+Zoning                     6176            0          0.1989
+DwellingUnitType           6172            0          0.1988
+StandardPlan               6176            0          0.1989
+ContractorCompanyName      1538            0          0.0495
+OriginalZip               27997            0          0.9016
+Latitude                  31007            0          0.9986
+Longitude                 31007            0          0.9986
+Description               31052            0          1.0000
+Share by application year (excluding literal N/A):
+      PermitClass  PermitClassMapped  PermitTypeDesc  EstProjectCost  HousingUnits  HousingCategory  Zoning  DwellingUnitType  StandardPlan  ContractorCompanyName  OriginalZip  Latitude  Longitude  Description
+2020       1.0000             1.0000          1.0000          1.0000        1.0000           0.7988  0.2229            0.2229        0.2229                 0.1770       0.8809    0.9985     0.9985       1.0000
+2021       1.0000             1.0000          1.0000          1.0000        1.0000           0.8021  0.2073            0.2070        0.2073                 0.0206       0.8884    0.9990     0.9990       1.0000
+2022       1.0000             1.0000          1.0000          1.0000        1.0000           0.8143  0.2236            0.2236        0.2236                 0.0192       0.8911    0.9984     0.9984       1.0000
+2023       1.0000             1.0000          1.0000          1.0000        1.0000           0.7927  0.2081            0.2079        0.2081                 0.0210       0.9153    0.9988     0.9988       1.0000
+2024       1.0000             1.0000          1.0000          1.0000        1.0000           0.7712  0.1879            0.1877        0.1879                 0.0187       0.9284    0.9980     0.9980       1.0000
+2025       1.0000             1.0000          1.0000          1.0000        1.0000           0.7115  0.0560            0.0560        0.0560                 0.0230       0.9236    0.9987     0.9987       1.0000
+Prohibited predictors: Description, StatusCurrent, ExpiresDate, CompletedDate, NumberReviewCycles, DaysOutCorrections, TotalDaysPlanReview, DaysInitialPlanReview, DaysPlanReviewCity, DaysIssuePermitCity, InitialReviewCompleteDate, PlanReviewCompleteDate, ReadyToIssueDate
+
+Temporal counts (training anniversary strictly before cutoff)
+      name training_cutoff latest_eligible_application  training_applications  training_labels evaluation_end_inclusive  evaluation_applications  evaluation_labels
+   2022 H1      2022-01-01                  2020-06-30                   2857             2510               2022-06-30                     3143               2740
+   2022 H2      2022-07-01                  2020-12-31                   5819             5132               2022-12-31                     2952               2525
+   2023 H1      2023-01-01                  2021-06-30                   9093             8026               2023-06-30                     2666               2356
+Final test      2025-01-01                  2023-06-30                  20855            18320               2025-06-01                     2305               2071
+
+Complete Monday–Sunday weeks since 2006
+                         all_permits    building
+complete_weeks                  1091        1091
+first_week_start          2006-01-02  2006-01-02
+last_week_end             2026-11-29  2026-11-29
+applications                  144350      130938
+zero_weeks                         0           0
+mean                      132.309808  120.016499
+median                         131.0       118.0
+coefficient_of_variation    0.243558    0.237358
