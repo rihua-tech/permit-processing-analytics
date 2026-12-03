@@ -1,0 +1,120 @@
+version: 1
+prediction_point: "Local calendar date represented by AppliedDate"
+weekday_numbering: "Monday=0 through Sunday=6 (pandas dayofweek convention)"
+
+feature_sets:
+  A:
+    name: primary
+    status: approved
+    predictor_allowlist:
+      - application_month
+      - application_day_of_week
+      - application_quarter
+      - applications_prior_7d
+      - applications_prior_30d
+      - applications_prior_90d
+      - issuances_prior_30d
+      - issuances_prior_90d
+    definitions:
+      application_month:
+        meaning: "Calendar month of the application date, 1-12"
+        source_fields: [AppliedDate]
+        temporal_availability: "Known at prediction time"
+      application_day_of_week:
+        meaning: "Application weekday, Monday=0 through Sunday=6"
+        source_fields: [AppliedDate]
+        temporal_availability: "Known at prediction time"
+      application_quarter:
+        meaning: "Calendar quarter of the application date, 1-4"
+        source_fields: [AppliedDate]
+        temporal_availability: "Known at prediction time"
+      applications_prior_7d:
+        meaning: "Valid Building applications in [D-7 days, D-1 day]"
+        source_fields: [AppliedDate, PermitTypeMapped]
+        temporal_availability: "Events strictly before prediction date D"
+      applications_prior_30d:
+        meaning: "Valid Building applications in [D-30 days, D-1 day]"
+        source_fields: [AppliedDate, PermitTypeMapped]
+        temporal_availability: "Events strictly before prediction date D"
+      applications_prior_90d:
+        meaning: "Valid Building applications in [D-90 days, D-1 day]"
+        source_fields: [AppliedDate, PermitTypeMapped]
+        temporal_availability: "Events strictly before prediction date D"
+      issuances_prior_30d:
+        meaning: "Valid Building issuances in [D-30 days, D-1 day]"
+        source_fields: [IssuedDate, AppliedDate, PermitTypeMapped]
+        temporal_availability: "Only valid issuance events strictly before D"
+      issuances_prior_90d:
+        meaning: "Valid Building issuances in [D-90 days, D-1 day]"
+        source_fields: [IssuedDate, AppliedDate, PermitTypeMapped]
+        temporal_availability: "Only valid issuance events strictly before D"
+
+  B:
+    name: optional_retrospective
+    status: "retrospective, field-availability assumption"
+    required_label: "retrospective, field-availability assumption"
+    predictor_allowlist:
+      - application_month
+      - application_day_of_week
+      - application_quarter
+      - applications_prior_7d
+      - applications_prior_30d
+      - applications_prior_90d
+      - issuances_prior_30d
+      - issuances_prior_90d
+      - PermitTypeDesc
+      - PermitClass
+      - coarse_zip_area
+      - EstProjectCost
+      - HousingUnits
+    additional_definitions:
+      PermitTypeDesc:
+        source_fields: [PermitTypeDesc]
+        temporal_availability: "Not independently verified at application time"
+      PermitClass:
+        source_fields: [PermitClass]
+        temporal_availability: "Not independently verified at application time"
+      coarse_zip_area:
+        meaning: "First three numeric digits of OriginalZip; missing remains missing"
+        source_fields: [OriginalZip]
+        temporal_availability: "Not independently verified at application time"
+      EstProjectCost:
+        source_fields: [EstProjectCost]
+        temporal_availability: "Not independently verified at application time"
+      HousingUnits:
+        source_fields: [HousingUnits]
+        temporal_availability: "Not independently verified at application time"
+
+prohibited_predictors:
+  - Description
+  - StatusCurrent
+  - ExpiresDate
+  - CompletedDate
+  - NumberReviewCycles
+  - DaysOutCorrections
+  - TotalDaysPlanReview
+  - DaysInitialPlanReview
+  - DaysPlanReviewCity
+  - DaysIssuePermitCity
+  - InitialReviewCompleteDate
+  - PlanReviewCompleteDate
+  - ReadyToIssueDate
+
+non_predictor_fields:
+  identifiers: [PermitNum, feature_row_index]
+  raw_dates: [AppliedDate, IssuedDate]
+  outcomes_and_targets:
+    - ValidIssuance
+    - IssuanceOutcome18m
+    - RegressionLabelWithin18m
+    - DaysToIssuance
+  evaluation_grouping: [PermitTypeDesc]
+
+rules:
+  selection: "Use explicit predictor allowlists; never select all columns except the target"
+  workload_history: "All valid historical Building events, including pre-2020 history"
+  window_boundary: "For prediction date D, an N-day window is [D-N days, D-1 day] inclusive"
+  same_date: "All applications sharing D receive identical workload features"
+  issuance_use: "IssuedDate is allowed only for labels and issuance events already observed"
+  backlog: "Do not reconstruct historical backlog"
+  preprocessing: "Fit learned preprocessing only within each training fold in Phase 3"
