@@ -1,0 +1,27 @@
+# Data (never commit raw or generated datasets)
+/data/raw/
+/data/interim/
+/data/processed/
+*.csv
+*.parquet
+# Local reference documents and original audit backups
+/reference/
+# Python and local tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+*.egg-info/
+.env
+.env.*
+!.env.example
+# Local editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
