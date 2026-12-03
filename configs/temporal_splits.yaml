@@ -1,0 +1,53 @@
+version: 1
+regression:
+  maturity_rule: "AppliedDate + pd.DateOffset(months=18) < prediction_origin"
+  label_rule: "Valid IssuedDate <= AppliedDate + pd.DateOffset(months=18)"
+  folds:
+    - name: 2022_h1
+      role: development
+      prediction_origin: 2022-01-01
+      evaluation_start: 2022-01-01
+      evaluation_end_inclusive: 2022-06-30
+      expected_counts:
+        training_applications: 2857
+        training_labels: 2510
+        evaluation_applications: 3143
+        evaluation_labels: 2740
+    - name: 2022_h2
+      role: development
+      prediction_origin: 2022-07-01
+      evaluation_start: 2022-07-01
+      evaluation_end_inclusive: 2022-12-31
+      expected_counts:
+        training_applications: 5819
+        training_labels: 5132
+        evaluation_applications: 2952
+        evaluation_labels: 2525
+    - name: 2023_h1
+      role: development
+      prediction_origin: 2023-01-01
+      evaluation_start: 2023-01-01
+      evaluation_end_inclusive: 2023-06-30
+      expected_counts:
+        training_applications: 9093
+        training_labels: 8026
+        evaluation_applications: 2666
+        evaluation_labels: 2356
+    - name: 2025_final_test
+      role: protected_final_test
+      prediction_origin: 2025-01-01
+      evaluation_start: 2025-01-01
+      evaluation_end_inclusive: 2025-06-01
+      expected_counts:
+        training_applications: 20855
+        training_labels: 18320
+        evaluation_applications: 2305
+        evaluation_labels: 2071
+
+forecasting:
+  status: "locked for Phase 4; preserved here but not implemented in Phase 2"
+  week_definition: "Complete Monday-Sunday weeks assigned by Sunday ending date"
+  initial_training_week_ends: [2020-01-12, 2023-12-31]
+  rolling_development_week_ends: [2024-01-07, 2024-12-29]
+  protected_final_test_week_ends: [2025-01-05, 2025-12-28]
+  exclude_week_ends_in_year: 2026
