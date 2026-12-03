@@ -9,9 +9,7 @@ A reproducible Data Science portfolio project using Seattle Building Permits dat
 
 ## Current status: Phase 0 — CONDITIONAL GO
 
-This is a starter repository, not a completed analysis. No model has been trained. The existing exploratory audit script, report and text output are preserved unchanged in `audit/`; they contain known issues and are not approved deliverables. The guide and untouched backup copies are local-only in `reference/`.
-
-Phase 0 must correct all ten items in Section 4.2 of the approved guide, verify data licensing and the fundamental prediction point, generate reproducible outputs, and pass independent review before Phase 1. The strict training eligibility rule is `AppliedDate + 18 calendar months < T`.
+The [Phase 0 audit](audit/phase0_audit.md) is ready for technical review. It verified the approved data snapshot, reproduced the study and temporal eligibility counts, and documented the dataset license and prediction point. Training eligibility requires `AppliedDate + 18 calendar months < T`. Phase 1 requires explicit reviewer approval.
 
 ## Local setup
 
@@ -23,11 +21,19 @@ py -3.12 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-The dependency pins are starter choices, to be validated during Phase 0. See `data/README.md` for the approved snapshot metadata.
+See the [data documentation](data/README.md) for the approved snapshot and source metadata.
 
 ## Audit and testing
 
-The legacy script is not the corrected audit and should not be used as an acceptance check. The corrected CLI, `audit/phase0_summary.json`, `tests/test_phase0_audit.py`, and `.github/workflows/ci.yml` will be implemented during Phase 0. No test or CI pass is claimed yet. Update this section with the verified reproduction commands during implementation.
+From the project root, with the environment active:
+
+```powershell
+python audit/phase0_audit.py data/raw/Building_Permits_20261202.csv
+python -m ruff check .
+python -m pytest -q
+```
+
+The audit verifies the CSV size and SHA-256 against the approved snapshot before writing [text](audit/phase0_output.txt) and [JSON](audit/phase0_summary.json) reports to `audit/`. A mismatch leaves existing reports intact. Use `--output-dir` to write to a different directory. The test suite and CI use synthetic fixtures.
 
 ## Roadmap
 
@@ -40,4 +46,4 @@ The legacy script is not the corrected audit and should not be used as an accept
 
 ## Limitations
 
-A single historical snapshot does not establish historical field availability. Issuance duration is not equivalent to government-controlled processing time; the regression task cannot guarantee that an application will be issued. Licensing and prediction-point verification are pending.
+A single snapshot cannot establish historical field availability. Elapsed time from acceptance to issuance can include City review and time awaiting applicant action. The regression target covers applications with valid issuance within 18 months.

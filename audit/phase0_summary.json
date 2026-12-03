@@ -1,0 +1,593 @@
+{
+  "snapshot": {
+    "file": "Building_Permits_20261202.csv",
+    "bytes": 103784673,
+    "sha256": "5e792e68aca5440662bac3678334a3a2be782f02618a1cd1dc9602d42e0cfae4",
+    "fingerprint_verified": true,
+    "rows": 194564,
+    "columns": 41,
+    "column_names": [
+      "PermitNum",
+      "PermitClass",
+      "PermitClassMapped",
+      "PermitTypeMapped",
+      "PermitTypeDesc",
+      "Description",
+      "HousingUnits",
+      "HousingUnitsRemoved",
+      "HousingUnitsAdded",
+      "EstProjectCost",
+      "AppliedDate",
+      "IssuedDate",
+      "ExpiresDate",
+      "CompletedDate",
+      "StatusCurrent",
+      "RelatedMup",
+      "OriginalAddress1",
+      "OriginalCity",
+      "OriginalState",
+      "OriginalZip",
+      "ContractorCompanyName",
+      "Link",
+      "Latitude",
+      "Longitude",
+      "Location1",
+      "TotalDaysPlanReview",
+      "DaysInitialPlanReview",
+      "DaysPlanReviewCity",
+      "DaysOutCorrections",
+      "NumberReviewCycles",
+      "InitialReviewCompleteDate",
+      "PlanReviewCompleteDate",
+      "DaysIssuePermitCity",
+      "ReadyToIssueDate",
+      "Zoning",
+      "DwellingUnitType",
+      "StandardPlan",
+      "DependentBuilding",
+      "ParentPermitNum",
+      "HousingCategory",
+      "Development Site"
+    ],
+    "unique_permit_numbers": 194564
+  },
+  "versions": {
+    "python": "3.12.10",
+    "pandas": "2.2.3",
+    "numpy": "2.2.6"
+  },
+  "effective_observation_cutoff": "2026-12-01",
+  "date_parsing": {
+    "AppliedDate": {
+      "original_missing": 46239,
+      "parse_failed": 0,
+      "parsed": 148325
+    },
+    "IssuedDate": {
+      "original_missing": 53036,
+      "parse_failed": 0,
+      "parsed": 141528
+    },
+    "ExpiresDate": {
+      "original_missing": 52857,
+      "parse_failed": 0,
+      "parsed": 141707
+    },
+    "CompletedDate": {
+      "original_missing": 86089,
+      "parse_failed": 0,
+      "parsed": 108475
+    },
+    "ReadyToIssueDate": {
+      "original_missing": 138367,
+      "parse_failed": 0,
+      "parsed": 56197
+    },
+    "InitialReviewCompleteDate": {
+      "original_missing": 159983,
+      "parse_failed": 0,
+      "parsed": 34581
+    },
+    "PlanReviewCompleteDate": {
+      "original_missing": 160480,
+      "parse_failed": 0,
+      "parsed": 34084
+    }
+  },
+  "date_validity": {
+    "missing_application": 46239,
+    "missing_application_with_recorded_issuance": 2159,
+    "application_before_minimum": 785,
+    "application_after_cutoff": 0,
+    "valid_application": 147540,
+    "missing_issuance_among_valid_applications": 8924,
+    "issuance_before_application": 11,
+    "issuance_after_cutoff": 0,
+    "valid_issuance": 138605
+  },
+  "historical_durations": {
+    "all_permits": {
+      "labels": 138605,
+      "median_days": 32.0,
+      "p80_days": 146.0,
+      "same_day_count": 43662,
+      "same_day_share": 0.31501028101439343
+    },
+    "building": {
+      "labels": 125897,
+      "median_days": 29.0,
+      "p80_days": 136.0,
+      "same_day_count": 41401,
+      "same_day_share": 0.3288481854214159
+    },
+    "all_permits_over_1095_days": 776,
+    "building_by_application_year": {
+      "2005": {
+        "labels": 2806,
+        "median_days": 17.0,
+        "p80_days": 177.0,
+        "same_day_count": 1138,
+        "same_day_share": 0.40555951532430506
+      },
+      "2006": {
+        "labels": 7213,
+        "median_days": 21.0,
+        "p80_days": 162.0,
+        "same_day_count": 2943,
+        "same_day_share": 0.408013309302648
+      },
+      "2007": {
+        "labels": 6464,
+        "median_days": 21.0,
+        "p80_days": 121.40000000000055,
+        "same_day_count": 2746,
+        "same_day_share": 0.4248143564356436
+      },
+      "2008": {
+        "labels": 5439,
+        "median_days": 14.0,
+        "p80_days": 83.0,
+        "same_day_count": 2370,
+        "same_day_share": 0.43574186431329287
+      },
+      "2009": {
+        "labels": 4547,
+        "median_days": 7.0,
+        "p80_days": 60.0,
+        "same_day_count": 2197,
+        "same_day_share": 0.48317572025511324
+      },
+      "2010": {
+        "labels": 4868,
+        "median_days": 13.0,
+        "p80_days": 63.0,
+        "same_day_count": 2222,
+        "same_day_share": 0.45645028759244044
+      },
+      "2011": {
+        "labels": 5198,
+        "median_days": 15.0,
+        "p80_days": 71.0,
+        "same_day_count": 2249,
+        "same_day_share": 0.432666410157753
+      },
+      "2012": {
+        "labels": 5444,
+        "median_days": 20.0,
+        "p80_days": 84.0,
+        "same_day_count": 2303,
+        "same_day_share": 0.42303453343130054
+      },
+      "2013": {
+        "labels": 6613,
+        "median_days": 28.0,
+        "p80_days": 106.0,
+        "same_day_count": 2487,
+        "same_day_share": 0.3760774232572206
+      },
+      "2014": {
+        "labels": 6708,
+        "median_days": 32.5,
+        "p80_days": 126.0,
+        "same_day_count": 2532,
+        "same_day_share": 0.3774597495527728
+      },
+      "2015": {
+        "labels": 7043,
+        "median_days": 35.0,
+        "p80_days": 125.0,
+        "same_day_count": 2581,
+        "same_day_share": 0.36646315490558
+      },
+      "2016": {
+        "labels": 7332,
+        "median_days": 34.0,
+        "p80_days": 138.0,
+        "same_day_count": 2863,
+        "same_day_share": 0.39048008728859795
+      },
+      "2017": {
+        "labels": 7473,
+        "median_days": 29.0,
+        "p80_days": 157.0,
+        "same_day_count": 3081,
+        "same_day_share": 0.4122842232035327
+      },
+      "2018": {
+        "labels": 7200,
+        "median_days": 25.0,
+        "p80_days": 186.0,
+        "same_day_count": 2983,
+        "same_day_share": 0.41430555555555554
+      },
+      "2019": {
+        "labels": 6546,
+        "median_days": 29.0,
+        "p80_days": 153.0,
+        "same_day_count": 2502,
+        "same_day_share": 0.38221814848762603
+      },
+      "2020": {
+        "labels": 5398,
+        "median_days": 47.0,
+        "p80_days": 204.60000000000036,
+        "same_day_count": 1082,
+        "same_day_share": 0.20044460911448686
+      },
+      "2021": {
+        "labels": 5850,
+        "median_days": 56.0,
+        "p80_days": 227.0,
+        "same_day_count": 650,
+        "same_day_share": 0.1111111111111111
+      },
+      "2022": {
+        "labels": 5505,
+        "median_days": 60.0,
+        "p80_days": 219.0,
+        "same_day_count": 583,
+        "same_day_share": 0.10590372388737511
+      },
+      "2023": {
+        "labels": 4611,
+        "median_days": 55.0,
+        "p80_days": 177.0,
+        "same_day_count": 404,
+        "same_day_share": 0.08761656907395358
+      },
+      "2024": {
+        "labels": 5003,
+        "median_days": 54.0,
+        "p80_days": 176.0,
+        "same_day_count": 503,
+        "same_day_share": 0.10053967619428343
+      },
+      "2025": {
+        "labels": 5076,
+        "median_days": 55.0,
+        "p80_days": 163.0,
+        "same_day_count": 511,
+        "same_day_share": 0.10066981875492514
+      },
+      "2026": {
+        "labels": 3560,
+        "median_days": 26.0,
+        "p80_days": 90.0,
+        "same_day_count": 471,
+        "same_day_share": 0.13230337078651686
+      }
+    }
+  },
+  "fixed_maturity_cohort": {
+    "applications": 28329,
+    "horizons": [
+      {
+        "months": 6,
+        "counts": {
+          "issued_within": 20198,
+          "issued_later": 5785,
+          "invalid_issuance_date": 2,
+          "issuance_not_observed": 2344
+        },
+        "shares": {
+          "issued_within": 0.7129796321790391,
+          "issued_later": 0.20420770235447774,
+          "invalid_issuance_date": 7.059903279325073e-05,
+          "issuance_not_observed": 0.08274206643368986
+        }
+      },
+      {
+        "months": 12,
+        "counts": {
+          "issued_within": 23828,
+          "issued_later": 2155,
+          "invalid_issuance_date": 2,
+          "issuance_not_observed": 2344
+        },
+        "shares": {
+          "issued_within": 0.8411168766987892,
+          "issued_later": 0.07607045783472767,
+          "invalid_issuance_date": 7.059903279325073e-05,
+          "issuance_not_observed": 0.08274206643368986
+        }
+      },
+      {
+        "months": 18,
+        "counts": {
+          "issued_within": 24937,
+          "issued_later": 1046,
+          "invalid_issuance_date": 2,
+          "issuance_not_observed": 2344
+        },
+        "shares": {
+          "issued_within": 0.8802640403826467,
+          "issued_later": 0.03692329415087013,
+          "invalid_issuance_date": 7.059903279325073e-05,
+          "issuance_not_observed": 0.08274206643368986
+        }
+      },
+      {
+        "months": 24,
+        "counts": {
+          "issued_within": 25413,
+          "issued_later": 570,
+          "invalid_issuance_date": 2,
+          "issuance_not_observed": 2344
+        },
+        "shares": {
+          "issued_within": 0.8970666101874404,
+          "issued_later": 0.02012072434607646,
+          "invalid_issuance_date": 7.059903279325073e-05,
+          "issuance_not_observed": 0.08274206643368986
+        }
+      }
+    ]
+  },
+  "main_study": {
+    "application_start": "2020-01-01",
+    "application_end_inclusive": "2025-06-01",
+    "applications": 31052,
+    "valid_issuances": 28449,
+    "outcomes_at_18_months": {
+      "issued_within": 27387,
+      "issued_later": 1062,
+      "invalid_issuance_date": 2,
+      "issuance_not_observed": 2601
+    },
+    "within_window_duration": {
+      "labels": 27387,
+      "median_days": 49.0,
+      "p80_days": 172.0,
+      "same_day_count": 3446,
+      "same_day_share": 0.12582612188264505
+    }
+  },
+  "feature_coverage": {
+    "population": 31052,
+    "nonempty_counts": {
+      "PermitClass": 31052,
+      "PermitClassMapped": 31052,
+      "PermitTypeDesc": 31052,
+      "EstProjectCost": 31052,
+      "HousingUnits": 31052,
+      "HousingCategory": 31052,
+      "Zoning": 6176,
+      "DwellingUnitType": 6172,
+      "StandardPlan": 6176,
+      "ContractorCompanyName": 1538,
+      "OriginalZip": 27997,
+      "Latitude": 31007,
+      "Longitude": 31007,
+      "Description": 31052
+    },
+    "literal_na_counts": {
+      "PermitClass": 0,
+      "PermitClassMapped": 0,
+      "PermitTypeDesc": 0,
+      "EstProjectCost": 0,
+      "HousingUnits": 0,
+      "HousingCategory": 6517,
+      "Zoning": 0,
+      "DwellingUnitType": 0,
+      "StandardPlan": 0,
+      "ContractorCompanyName": 0,
+      "OriginalZip": 0,
+      "Latitude": 0,
+      "Longitude": 0,
+      "Description": 0
+    },
+    "coverage_share": {
+      "PermitClass": 1.0,
+      "PermitClassMapped": 1.0,
+      "PermitTypeDesc": 1.0,
+      "EstProjectCost": 1.0,
+      "HousingUnits": 1.0,
+      "HousingCategory": 0.7901262398557258,
+      "Zoning": 0.19889218085791577,
+      "DwellingUnitType": 0.19876336467860364,
+      "StandardPlan": 0.19889218085791577,
+      "ContractorCompanyName": 0.049529820945510755,
+      "OriginalZip": 0.9016166430503672,
+      "Latitude": 0.9985508179827386,
+      "Longitude": 0.9985508179827386,
+      "Description": 1.0
+    },
+    "share_by_application_year": {
+      "2020": {
+        "PermitClass": 1.0,
+        "PermitClassMapped": 1.0,
+        "PermitTypeDesc": 1.0,
+        "EstProjectCost": 1.0,
+        "HousingUnits": 1.0,
+        "HousingCategory": 0.7987626739989689,
+        "Zoning": 0.22289053101907544,
+        "DwellingUnitType": 0.22289053101907544,
+        "StandardPlan": 0.22289053101907544,
+        "ContractorCompanyName": 0.17700635848083862,
+        "OriginalZip": 0.8809073724007561,
+        "Latitude": 0.9984533424987111,
+        "Longitude": 0.9984533424987111,
+        "Description": 1.0
+      },
+      "2021": {
+        "PermitClass": 1.0,
+        "PermitClassMapped": 1.0,
+        "PermitTypeDesc": 1.0,
+        "EstProjectCost": 1.0,
+        "HousingUnits": 1.0,
+        "HousingCategory": 0.8020717131474103,
+        "Zoning": 0.20733067729083665,
+        "DwellingUnitType": 0.20701195219123505,
+        "StandardPlan": 0.20733067729083665,
+        "ContractorCompanyName": 0.020557768924302788,
+        "OriginalZip": 0.8884462151394422,
+        "Latitude": 0.9990438247011952,
+        "Longitude": 0.9990438247011952,
+        "Description": 1.0
+      },
+      "2022": {
+        "PermitClass": 1.0,
+        "PermitClassMapped": 1.0,
+        "PermitTypeDesc": 1.0,
+        "EstProjectCost": 1.0,
+        "HousingUnits": 1.0,
+        "HousingCategory": 0.8142739950779327,
+        "Zoning": 0.2236259228876128,
+        "DwellingUnitType": 0.2236259228876128,
+        "StandardPlan": 0.2236259228876128,
+        "ContractorCompanyName": 0.019196062346185396,
+        "OriginalZip": 0.8910582444626743,
+        "Latitude": 0.9983593109105825,
+        "Longitude": 0.9983593109105825,
+        "Description": 1.0
+      },
+      "2023": {
+        "PermitClass": 1.0,
+        "PermitClassMapped": 1.0,
+        "PermitTypeDesc": 1.0,
+        "EstProjectCost": 1.0,
+        "HousingUnits": 1.0,
+        "HousingCategory": 0.7926805143422354,
+        "Zoning": 0.20811078140454994,
+        "DwellingUnitType": 0.2079129574678536,
+        "StandardPlan": 0.20811078140454994,
+        "ContractorCompanyName": 0.020969337289812068,
+        "OriginalZip": 0.9153313550939663,
+        "Latitude": 0.998813056379822,
+        "Longitude": 0.998813056379822,
+        "Description": 1.0
+      },
+      "2024": {
+        "PermitClass": 1.0,
+        "PermitClassMapped": 1.0,
+        "PermitTypeDesc": 1.0,
+        "EstProjectCost": 1.0,
+        "HousingUnits": 1.0,
+        "HousingCategory": 0.7712157005269853,
+        "Zoning": 0.1878975104488461,
+        "DwellingUnitType": 0.18771579138651645,
+        "StandardPlan": 0.1878975104488461,
+        "ContractorCompanyName": 0.018717063419952752,
+        "OriginalZip": 0.9284026894421225,
+        "Latitude": 0.998001090314374,
+        "Longitude": 0.998001090314374,
+        "Description": 1.0
+      },
+      "2025": {
+        "PermitClass": 1.0,
+        "PermitClassMapped": 1.0,
+        "PermitTypeDesc": 1.0,
+        "EstProjectCost": 1.0,
+        "HousingUnits": 1.0,
+        "HousingCategory": 0.7114967462039046,
+        "Zoning": 0.05596529284164859,
+        "DwellingUnitType": 0.05596529284164859,
+        "StandardPlan": 0.05596529284164859,
+        "ContractorCompanyName": 0.02299349240780911,
+        "OriginalZip": 0.923644251626898,
+        "Latitude": 0.9986984815618222,
+        "Longitude": 0.9986984815618222,
+        "Description": 1.0
+      }
+    }
+  },
+  "prohibited_predictors": [
+    "Description",
+    "StatusCurrent",
+    "ExpiresDate",
+    "CompletedDate",
+    "NumberReviewCycles",
+    "DaysOutCorrections",
+    "TotalDaysPlanReview",
+    "DaysInitialPlanReview",
+    "DaysPlanReviewCity",
+    "DaysIssuePermitCity",
+    "InitialReviewCompleteDate",
+    "PlanReviewCompleteDate",
+    "ReadyToIssueDate"
+  ],
+  "temporal_eligibility": [
+    {
+      "name": "2022 H1",
+      "training_cutoff": "2022-01-01",
+      "latest_eligible_application": "2020-06-30",
+      "training_applications": 2857,
+      "training_labels": 2510,
+      "evaluation_end_inclusive": "2022-06-30",
+      "evaluation_applications": 3143,
+      "evaluation_labels": 2740
+    },
+    {
+      "name": "2022 H2",
+      "training_cutoff": "2022-07-01",
+      "latest_eligible_application": "2020-12-31",
+      "training_applications": 5819,
+      "training_labels": 5132,
+      "evaluation_end_inclusive": "2022-12-31",
+      "evaluation_applications": 2952,
+      "evaluation_labels": 2525
+    },
+    {
+      "name": "2023 H1",
+      "training_cutoff": "2023-01-01",
+      "latest_eligible_application": "2021-06-30",
+      "training_applications": 9093,
+      "training_labels": 8026,
+      "evaluation_end_inclusive": "2023-06-30",
+      "evaluation_applications": 2666,
+      "evaluation_labels": 2356
+    },
+    {
+      "name": "Final test",
+      "training_cutoff": "2025-01-01",
+      "latest_eligible_application": "2023-06-30",
+      "training_applications": 20855,
+      "training_labels": 18320,
+      "evaluation_end_inclusive": "2025-06-01",
+      "evaluation_applications": 2305,
+      "evaluation_labels": 2071
+    }
+  ],
+  "weekly": {
+    "all_permits": {
+      "complete_weeks": 1091,
+      "first_week_start": "2006-01-02",
+      "last_week_end": "2026-11-29",
+      "applications": 144350,
+      "zero_weeks": 0,
+      "mean": 132.30980751604034,
+      "median": 131.0,
+      "coefficient_of_variation": 0.24355845495904077
+    },
+    "building": {
+      "complete_weeks": 1091,
+      "first_week_start": "2006-01-02",
+      "last_week_end": "2026-11-29",
+      "applications": 130938,
+      "zero_weeks": 0,
+      "mean": 120.01649862511458,
+      "median": 118.0,
+      "coefficient_of_variation": 0.23735751757458756
+    }
+  }
+}
