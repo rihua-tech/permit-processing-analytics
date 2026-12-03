@@ -7,9 +7,15 @@ A reproducible Data Science portfolio project using Seattle Building Permits dat
 - Regression: estimate calendar days to issuance, conditional on valid issuance within 18 calendar months of application.
 - Time-series forecasting: predict next week's Building permit application volume, regardless of issuance outcome.
 
-## Current status: Phase 0 — CONDITIONAL GO
+## Current status: Phase 1 technically approved, pending merge
 
-The [Phase 0 audit](audit/phase0_audit.md) is ready for technical review. It verified the approved data snapshot, reproduced the study and temporal eligibility counts, and documented the dataset license and prediction point. Training eligibility requires `AppliedDate + 18 calendar months < T`. Phase 1 requires explicit reviewer approval.
+Phase 0 was approved and merged. Phase 1 completed technical review on 2026-12-03 and is
+pending merge in [PR #8](https://github.com/rihua-tech/permit-processing-analytics/pull/8).
+It includes reproducible cleaning, the approved and locked [Analysis Plan](analysis_plan.md),
+an executed EDA notebook, six figures, and the [findings report](reports/phase1_cleaning_eda_report.md).
+
+Dataset feasibility remains **CONDITIONAL GO**. Regression training eligibility is strictly
+`AppliedDate + 18 calendar months < T`. Phase 2 requires separate authorization.
 
 ## Local setup
 
@@ -23,17 +29,24 @@ python -m pip install -r requirements.txt
 
 See the [data documentation](data/README.md) for the approved snapshot and source metadata.
 
-## Audit and testing
+## Cleaning, EDA, and testing
 
 From the project root, with the environment active:
 
 ```powershell
 python audit/phase0_audit.py data/raw/Building_Permits_20261202.csv
+python -m src.phase1_cleaning
+jupyter execute notebooks/phase1_cleaning_eda.ipynb --inplace --timeout=180
 python -m ruff check .
+python -m ruff format --check .
 python -m pytest -q
 ```
 
-The audit verifies the CSV size and SHA-256 against the approved snapshot before writing [text](audit/phase0_output.txt) and [JSON](audit/phase0_summary.json) reports to `audit/`. A mismatch leaves existing reports intact. Use `--output-dir` to write to a different directory. The test suite and CI use synthetic fixtures.
+Both the Phase 0 audit and Phase 1 cleaner verify the CSV size, SHA-256, schema, and unique permit
+numbers before producing outputs. The cleaner writes a local, Git-ignored event file under
+`data/interim/` and a tracked aggregate summary under `reports/`. The notebook reads the approved
+local CSV, reconciles the approved Phase 0 counts, and regenerates all Phase 1 figures. The test
+suite and CI use synthetic fixtures and do not require the raw CSV.
 
 ## Roadmap
 
@@ -46,4 +59,7 @@ The audit verifies the CSV size and SHA-256 against the approved snapshot before
 
 ## Limitations
 
-A single snapshot cannot establish historical field availability. Elapsed time from acceptance to issuance can include City review and time awaiting applicant action. The regression target covers applications with valid issuance within 18 months.
+A single snapshot cannot establish historical field availability and may contain later revisions.
+Elapsed time from acceptance to issuance can include City review and time awaiting applicant
+action. The regression target covers applications with valid issuance within 18 months and does
+not predict whether issuance will occur. Phase 1 findings are descriptive, not causal.

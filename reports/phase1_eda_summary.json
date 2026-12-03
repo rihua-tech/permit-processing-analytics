@@ -1,0 +1,429 @@
+{
+  "annual_trends": [
+    {
+      "applications": 7408,
+      "label_coverage": 0.956938444924406,
+      "median_days": 20.0,
+      "n": 7089,
+      "p80_days": 151.0,
+      "same_day_share": 0.4151502327549725,
+      "year": 2006
+    },
+    {
+      "applications": 6797,
+      "label_coverage": 0.9374724143004266,
+      "median_days": 19.0,
+      "n": 6372,
+      "p80_days": 114.0,
+      "same_day_share": 0.43094789704959197,
+      "year": 2007
+    },
+    {
+      "applications": 5768,
+      "label_coverage": 0.9171289875173371,
+      "median_days": 12.0,
+      "n": 5290,
+      "p80_days": 75.0,
+      "same_day_share": 0.44801512287334594,
+      "year": 2008
+    },
+    {
+      "applications": 4671,
+      "label_coverage": 0.9610361806893599,
+      "median_days": 6.0,
+      "n": 4489,
+      "p80_days": 57.0,
+      "same_day_share": 0.4894185787480508,
+      "year": 2009
+    },
+    {
+      "applications": 4984,
+      "label_coverage": 0.9693017656500803,
+      "median_days": 12.0,
+      "n": 4831,
+      "p80_days": 62.0,
+      "same_day_share": 0.45994618091492445,
+      "year": 2010
+    },
+    {
+      "applications": 5323,
+      "label_coverage": 0.9701296261506669,
+      "median_days": 15.0,
+      "n": 5164,
+      "p80_days": 68.0,
+      "same_day_share": 0.4355151045701007,
+      "year": 2011
+    },
+    {
+      "applications": 5565,
+      "label_coverage": 0.9705300988319856,
+      "median_days": 20.0,
+      "n": 5401,
+      "p80_days": 82.0,
+      "same_day_share": 0.4264025180522126,
+      "year": 2012
+    },
+    {
+      "applications": 6768,
+      "label_coverage": 0.9660165484633569,
+      "median_days": 27.0,
+      "n": 6538,
+      "p80_days": 103.0,
+      "same_day_share": 0.38039155705108596,
+      "year": 2013
+    },
+    {
+      "applications": 6897,
+      "label_coverage": 0.9604175728577642,
+      "median_days": 31.0,
+      "n": 6624,
+      "p80_days": 121.0,
+      "same_day_share": 0.3822463768115942,
+      "year": 2014
+    },
+    {
+      "applications": 7224,
+      "label_coverage": 0.9601328903654485,
+      "median_days": 34.0,
+      "n": 6936,
+      "p80_days": 119.0,
+      "same_day_share": 0.372116493656286,
+      "year": 2015
+    },
+    {
+      "applications": 7595,
+      "label_coverage": 0.9439104674127715,
+      "median_days": 32.0,
+      "n": 7169,
+      "p80_days": 127.0,
+      "same_day_share": 0.3993583484446924,
+      "year": 2016
+    },
+    {
+      "applications": 7751,
+      "label_coverage": 0.9376854599406528,
+      "median_days": 25.0,
+      "n": 7268,
+      "p80_days": 138.60000000000036,
+      "same_day_share": 0.42391304347826086,
+      "year": 2017
+    },
+    {
+      "applications": 7555,
+      "label_coverage": 0.9166115155526141,
+      "median_days": 15.0,
+      "n": 6925,
+      "p80_days": 159.0,
+      "same_day_share": 0.4307581227436823,
+      "year": 2018
+    },
+    {
+      "applications": 6956,
+      "label_coverage": 0.9081368602645198,
+      "median_days": 21.0,
+      "n": 6317,
+      "p80_days": 128.0,
+      "same_day_share": 0.39607408580022163,
+      "year": 2019
+    },
+    {
+      "applications": 5819,
+      "label_coverage": 0.8819384774016154,
+      "median_days": 39.0,
+      "n": 5132,
+      "p80_days": 168.0,
+      "same_day_share": 0.210833982852689,
+      "year": 2020
+    },
+    {
+      "applications": 6275,
+      "label_coverage": 0.8871713147410358,
+      "median_days": 50.0,
+      "n": 5567,
+      "p80_days": 188.0,
+      "same_day_share": 0.11675947548051015,
+      "year": 2021
+    },
+    {
+      "applications": 6095,
+      "label_coverage": 0.8638228055783429,
+      "median_days": 54.0,
+      "n": 5265,
+      "p80_days": 192.0,
+      "same_day_share": 0.11073124406457739,
+      "year": 2022
+    }
+  ],
+  "composition_shift": {
+    "addition_alteration_same_day": {
+      "2017\u20132019": {
+        "same_day_count": 8399,
+        "same_day_share": 0.5163213868568267,
+        "within_18_month_labels": 16267
+      },
+      "2020\u20132022": {
+        "same_day_count": 2211,
+        "same_day_share": 0.17595097883176827,
+        "within_18_month_labels": 12566
+      }
+    },
+    "cohort_sizes": {
+      "2017\u20132019": 22262,
+      "2020\u20132022": 18189
+    },
+    "composition_change_percentage_points": {
+      "Addition/Alteration": -1.6683392541304576,
+      "Change of Use Only - No Construction": 0.243792211644274,
+      "Curb Cut": -0.15506903701256491,
+      "NONE": -0.20213817267091908,
+      "New": 2.9128594600425246,
+      "Temporary": -0.5134749915908812,
+      "Tenant Improvment": -0.6041543381039186
+    },
+    "composition_share": {
+      "2017\u20132019": {
+        "Addition/Alteration": 0.7634534183810978,
+        "Change of Use Only - No Construction": 0.002785014823465996,
+        "Curb Cut": 0.002650256041685383,
+        "NONE": 0.0020213817267091907,
+        "New": 0.18286766687629144,
+        "Temporary": 0.00947803431856976,
+        "Tenant Improvment": 0.03660946905039979
+      },
+      "2020\u20132022": {
+        "Addition/Alteration": 0.7467700258397932,
+        "Change of Use Only - No Construction": 0.005222936939908736,
+        "Curb Cut": 0.0010995656715597339,
+        "NONE": 0.0,
+        "New": 0.21199626147671669,
+        "Temporary": 0.004343284402660949,
+        "Tenant Improvment": 0.0305679256693606
+      }
+    },
+    "within_type_label_counts": {
+      "2017\u20132019": {
+        "Addition/Alteration": 16267,
+        "Change of Use Only - No Construction": 55,
+        "Curb Cut": 59,
+        "NONE": 41,
+        "New": 3154,
+        "Temporary": 169,
+        "Tenant Improvment": 762
+      },
+      "2020\u20132022": {
+        "Addition/Alteration": 12566,
+        "Change of Use Only - No Construction": 82,
+        "Curb Cut": 20,
+        "NONE": 0,
+        "New": 2734,
+        "Temporary": 59,
+        "Tenant Improvment": 503
+      }
+    },
+    "within_type_median_days": {
+      "2017\u20132019": {
+        "Addition/Alteration": 0.0,
+        "Change of Use Only - No Construction": 105.0,
+        "Curb Cut": 0.0,
+        "NONE": 0.0,
+        "New": 240.0,
+        "Temporary": 9.0,
+        "Tenant Improvment": 24.0
+      },
+      "2020\u20132022": {
+        "Addition/Alteration": 28.0,
+        "Change of Use Only - No Construction": 43.0,
+        "Curb Cut": 0.0,
+        "NONE": null,
+        "New": 231.0,
+        "Temporary": 26.0,
+        "Tenant Improvment": 31.0
+      }
+    }
+  },
+  "duration_distribution": {
+    "median_days": 49.0,
+    "n": 18320,
+    "p80_days": 182.0,
+    "p95_days": 359.0,
+    "same_day_count": 2523,
+    "same_day_share": 0.1377183406113537
+  },
+  "figures": [
+    "01_time_to_issuance_distribution.png",
+    "02_processing_time_by_permit_type.png",
+    "03_annual_duration_and_same_day_trends.png",
+    "04_composition_and_within_type_shift.png",
+    "05_fixed_cohort_maturity.png",
+    "06_weekly_building_volume_and_seasonality.png"
+  ],
+  "fixed_cohort_maturity": {
+    "cohort_applications": 28329,
+    "horizons": [
+      {
+        "issued_within": 20198,
+        "months": 6,
+        "share": 0.7129796321790391
+      },
+      {
+        "issued_within": 23828,
+        "months": 12,
+        "share": 0.8411168766987892
+      },
+      {
+        "issued_within": 24937,
+        "months": 18,
+        "share": 0.8802640403826467
+      },
+      {
+        "issued_within": 25413,
+        "months": 24,
+        "share": 0.8970666101874404
+      }
+    ]
+  },
+  "permit_type_durations": [
+    {
+      "median_days": 30.0,
+      "n": 14424,
+      "p80_days": 115.0,
+      "p95_days": 278.0,
+      "permit_type": "Addition/Alteration",
+      "same_day_count": 2395,
+      "same_day_share": 0.16604270660011092
+    },
+    {
+      "median_days": 226.0,
+      "n": 3131,
+      "p80_days": 349.0,
+      "p95_days": 483.0,
+      "permit_type": "New",
+      "same_day_count": 93,
+      "same_day_share": 0.0297029702970297
+    },
+    {
+      "median_days": 34.0,
+      "n": 575,
+      "p80_days": 76.20000000000005,
+      "p95_days": 127.29999999999995,
+      "permit_type": "Tenant Improvment",
+      "same_day_count": 1,
+      "same_day_share": 0.0017391304347826088
+    },
+    {
+      "median_days": 43.0,
+      "n": 94,
+      "p80_days": 114.0,
+      "p95_days": 210.54999999999993,
+      "permit_type": "Change of Use Only - No Construction",
+      "same_day_count": 12,
+      "same_day_share": 0.1276595744680851
+    },
+    {
+      "median_days": 26.5,
+      "n": 76,
+      "p80_days": 84.0,
+      "p95_days": 259.0,
+      "permit_type": "Temporary",
+      "same_day_count": 2,
+      "same_day_share": 0.02631578947368421
+    },
+    {
+      "median_days": 0.0,
+      "n": 20,
+      "p80_days": 0.0,
+      "p95_days": 0.0,
+      "permit_type": "Curb Cut",
+      "same_day_count": 20,
+      "same_day_share": 1.0
+    }
+  ],
+  "scope": {
+    "duration_eda_latest_application": "2023-06-30",
+    "forecast_final_test_not_explored": "2025 complete weeks",
+    "regression_final_test_not_explored": "2025-01-01 through 2025-06-01",
+    "weekly_eda_end": "2024-12-29"
+  },
+  "weekly_volume": {
+    "applications": 28677,
+    "coefficient_of_variation": 0.20391332814825114,
+    "complete_weeks": 260,
+    "first_week_start": "2020-01-06",
+    "last_week_end": "2024-12-29",
+    "maximum_week_ends": [
+      "2021-03-14"
+    ],
+    "maximum_weekly_count": 253,
+    "mean": 110.29615384615384,
+    "median": 111.0,
+    "minimum_week_ends": [
+      "2024-12-01"
+    ],
+    "minimum_weekly_count": 44,
+    "peak_mean_week_start_month": 3,
+    "seasonality_by_week_start_month": {
+      "1": {
+        "count": 23,
+        "mean": 109.69565217391305,
+        "median": 111.0
+      },
+      "10": {
+        "count": 22,
+        "mean": 111.18181818181819,
+        "median": 115.5
+      },
+      "11": {
+        "count": 22,
+        "mean": 93.04545454545455,
+        "median": 90.0
+      },
+      "12": {
+        "count": 20,
+        "mean": 100.55,
+        "median": 108.0
+      },
+      "2": {
+        "count": 20,
+        "mean": 117.1,
+        "median": 115.0
+      },
+      "3": {
+        "count": 22,
+        "mean": 122.0,
+        "median": 119.0
+      },
+      "4": {
+        "count": 21,
+        "mean": 113.61904761904762,
+        "median": 114.0
+      },
+      "5": {
+        "count": 23,
+        "mean": 109.73913043478261,
+        "median": 109.0
+      },
+      "6": {
+        "count": 21,
+        "mean": 108.80952380952381,
+        "median": 107.0
+      },
+      "7": {
+        "count": 22,
+        "mean": 114.0,
+        "median": 118.5
+      },
+      "8": {
+        "count": 23,
+        "mean": 113.04347826086956,
+        "median": 114.0
+      },
+      "9": {
+        "count": 21,
+        "mean": 110.52380952380952,
+        "median": 115.0
+      }
+    },
+    "trough_mean_week_start_month": 11,
+    "zero_weeks": 0
+  }
+}
