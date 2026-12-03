@@ -1,8 +1,19 @@
 # Phase 0 data feasibility audit
 
-**Recommendation: READY FOR REVIEW.** The audit evaluates date quality, label availability, and weekly application volume in the Seattle Building Permits snapshot. The prediction point is the date Seattle accepts a complete application. Phase 1 requires technical reviewer approval.
+Both independent technical reviewers approved the Phase 0 implementation. The audit evaluates date quality, label availability, and weekly application volume in the Seattle Building Permits snapshot. The prediction point is the date Seattle accepts a complete application. Phase 1 requires separate authorization.
 
 The [audit script](phase0_audit.py) generates the [text output](phase0_output.txt) and [JSON summary](phase0_summary.json) from the original CSV. See the [data documentation](../data/README.md) for snapshot identity, official sources, and reproduction.
+
+## Feasibility assessment
+
+| Feasibility Check | Assessment |
+|---|---|
+| Sample size | PASS |
+| 18-month label coverage | CONDITIONAL PASS — 88.20% |
+| Prediction-time feature availability | RESTRICTED — Feature Set A only; unverified attributes remain retrospective |
+| Data licensing | PASS |
+| Prediction point | PASS |
+| Overall feasibility | CONDITIONAL GO |
 
 ## Snapshot and date quality
 
