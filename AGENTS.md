@@ -2,7 +2,7 @@
 
 ## Authority and scope
 - Follow the approved `reference/Permit_Processing_Project_Guide_v1.2.docx` (local-only), subject to the explicit strict eligibility correction below. If the guide is unavailable, request it; do not infer missing requirements.
-- Current authorized work: Phase 0 only, subject to the user's implementation instruction. No Phase 1 cleaning/EDA, feature engineering or model training yet.
+- Phase 0 is approved and merged. Current authorized work: Phase 1 data cleaning, EDA, and the pending Analysis Plan only. No Phase 2 feature engineering or model training yet.
 - Both regression and weekly time-series forecasting are required in their designated phases. Do not expand the approved scope.
 - Keep the project professional, simple, explainable and reproducible. Do not add unapproved algorithms, infrastructure or dependencies.
 - Stop at each phase gate and obtain explicit reviewer approval before proceeding.
@@ -19,13 +19,13 @@
 - Forecast weekly Building application counts, including applications without issuance; use complete Monday–Sunday weeks. Preserve the distinction between all-permit historical audit statistics and Building-only forecasting.
 
 ## Quality and reporting
-- Refactor the existing audit according to all ten corrections in Section 4.2. Generate audit outputs from actual data, not hard-coded reference results.
+- The approved Phase 0 audit implements all ten corrections in Section 4.2. Reuse its validation logic in Phase 1 and do not modify its approved outputs.
 - Keep functions small, import-safe and testable; use argparse, main(), schema checks and version reporting.
 - Use pinned dependencies, Ruff and pytest; CI must use synthetic fixtures and not require the raw CSV.
 - Report actual results, limitations, mismatches and blockers. If data licensing or the fundamental prediction point cannot be confirmed, report HOLD. Do not claim causal effects or established concept drift from descriptive evidence.
-- The current status is CONDITIONAL GO. The legacy audit report is not an approved corrected result.
+- The current status is CONDITIONAL GO. Phase 0 is complete; Phase 1 remains pending technical reviewer approval, and the Analysis Plan is not locked until that approval.
 
 ## Git workflow
 - Work on the current phase branch. Keep diffs focused.
 - Do not commit, push, merge, close issues or release without explicit user authorization.
-- Do not self-approve Phase 0 or start Phase 1 automatically.
+- Do not self-approve Phase 1 or start Phase 2 automatically.
