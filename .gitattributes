@@ -1,0 +1,27 @@
+# Byte-fingerprinted artifacts authored with LF.
+/configs/regression.yaml text eol=lf
+/configs/study2_permit_attributes.yaml text eol=lf
+/docs/study2_amendment.md text eol=lf
+/docs/study2_development_workflow.md text eol=lf
+/reports/phase3_development_metrics.json text eol=lf
+/reports/phase3_final_test_metrics.json text eol=lf
+/reports/phase3_model_selection.json text eol=lf
+/reports/phase3_regression_report.md text eol=lf
+/reports/study2/*.json text eol=lf
+/reports/study2/*.md text eol=lf
+/src/phase3_regression.py text eol=lf
+/src/study2_*.py text eol=lf
+/tests/test_study2.py text eol=lf
+
+# Legacy Windows bytes already bound into the approved inputs and source manifests.
+# Git stores LF blobs and materializes these specific paths as CRLF on checkout.
+/analysis_plan.md text eol=crlf
+/audit/phase0_audit.py text eol=crlf
+/configs/features.yaml text eol=crlf
+/configs/temporal_splits.yaml text eol=crlf
+/notebooks/phase3_regression.ipynb text eol=crlf
+/notebooks/study2_permit_attributes.ipynb text eol=crlf
+/reports/phase2_feature_summary.json text eol=crlf
+/src/phase1_cleaning.py text eol=crlf
+/src/phase2_features.py text eol=crlf
+/src/temporal_splits.py text eol=crlf
