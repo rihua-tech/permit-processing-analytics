@@ -1,0 +1,375 @@
+version: 1
+study: phase3_study2_permit_attributes
+required_result_label: "retrospective, field-availability assumption"
+historical_intake_values_verified: false
+
+approval:
+  status_at_freeze: methodology_only
+  approved_by: Project Owner
+  approved_on: "2026-12-04"
+  amendment_path: docs/study2_amendment.md
+  amendment_sha256: 2ab755b94da19b66340132c5536f903c745ccc07dd5b77013ca535b50b9e8bcc
+  implementation_requires_separate_instruction: true
+
+study1_reference:
+  commit: 756571eb7163750684786aa7356c00aeda45842c
+  requirements_path: requirements.txt
+  read_only: true
+  sha256:
+    configs/regression.yaml: 5c1524e468c646843b8802a4ad84f908a60299694ec3512d16413b58aff78f0c
+    reports/phase3_development_metrics.json: c0b56e6c5a8d80e08777b49728f13140a863e92d4b5ef2406173b656a9ae9a65
+    reports/phase3_model_selection.json: 23ac08537a0e4833778ce5710cedb256eb45a9e9b4eb3d4ec195ae71e55b00f6
+    reports/phase3_final_test_metrics.json: 5b25efeb5474c08c19bcf03e2d76ada308efc9802fc2f74d2dfcea8a1fd9c7a1
+
+predictors:
+  # Mapping order is the predictor order within each feature set.
+  set_a:
+    application_month:
+      meaning: "Calendar month of the application date, 1-12"
+      source_fields: [AppliedDate]
+      temporal_availability: "Known at prediction time"
+    application_day_of_week:
+      meaning: "Application weekday, Monday=0 through Sunday=6"
+      source_fields: [AppliedDate]
+      temporal_availability: "Known at prediction time"
+    application_quarter:
+      meaning: "Calendar quarter of the application date, 1-4"
+      source_fields: [AppliedDate]
+      temporal_availability: "Known at prediction time"
+    applications_prior_7d:
+      meaning: "Valid Building applications in [D-7 days, D-1 day]"
+      source_fields: [AppliedDate, PermitTypeMapped]
+      temporal_availability: "Events strictly before prediction date D"
+    applications_prior_30d:
+      meaning: "Valid Building applications in [D-30 days, D-1 day]"
+      source_fields: [AppliedDate, PermitTypeMapped]
+      temporal_availability: "Events strictly before prediction date D"
+    applications_prior_90d:
+      meaning: "Valid Building applications in [D-90 days, D-1 day]"
+      source_fields: [AppliedDate, PermitTypeMapped]
+      temporal_availability: "Events strictly before prediction date D"
+    issuances_prior_30d:
+      meaning: "Valid Building issuances in [D-30 days, D-1 day]"
+      source_fields: [IssuedDate, AppliedDate, PermitTypeMapped]
+      temporal_availability: "Only valid issuance events strictly before D"
+    issuances_prior_90d:
+      meaning: "Valid Building issuances in [D-90 days, D-1 day]"
+      source_fields: [IssuedDate, AppliedDate, PermitTypeMapped]
+      temporal_availability: "Only valid issuance events strictly before D"
+  attribute_enhanced:
+    base: set_a
+    additions:
+      PermitTypeDesc:
+        meaning: permit subtype
+        source_fields: [PermitTypeDesc]
+        data_type: categorical
+      PermitClass:
+        meaning: project class
+        source_fields: [PermitClass]
+        data_type: categorical
+      OriginalZip:
+        meaning: project ZIP, exactly five ASCII digits after trimming
+        source_fields: [OriginalZip]
+        data_type: categorical
+        fullmatch_pattern: '[0-9]{5}'
+      EstProjectCost:
+        meaning: estimated fair-market project cost
+        source_fields: [EstProjectCost]
+        data_type: numeric
+        zero_may_mean_not_collected: true
+  exclusions:
+    additional: [HousingUnits, coarse_zip_area]
+    prohibited_registry: "configs/features.yaml#prohibited_predictors"
+    non_predictor_roles: [identifiers, raw_dates, targets, outcomes]
+
+target:
+  column: DaysToIssuance
+  unit: calendar_days
+  definition: "IssuedDate - AppliedDate in calendar days"
+  event: valid_issuance
+  horizon_calendar_months: 18
+  horizon_inclusive: true
+  zero_day_targets: preserve
+  scales:
+    raw: {forward: identity, inverse: identity}
+    log1p: {forward: log1p, inverse: expm1}
+
+temporal:
+  snapshot_cutoff: "2026-12-01"
+  prediction_point: local_application_acceptance_date
+  population:
+    PermitTypeMapped: Building
+    application_start_inclusive: "2020-01-01"
+    application_end_inclusive: "2025-06-01"
+  training_eligibility:
+    expression: "AppliedDate + pd.DateOffset(months=18) < T"
+    calendar_months: 18
+    comparison: strictly_before_origin
+    fit_rows: eligible_applications_with_qualifying_labels
+  workload_events:
+    use_valid_recorded_building_events_strictly_before_each_application_date: true
+    include_earlier_events_during_evaluation: true
+    include_valid_history_outside_regression_population: true
+    update_model_during_evaluation: false
+  development_folds:
+    - id: 2022_h1
+      origin: "2022-01-01"
+      evaluation_start_inclusive: "2022-01-01"
+      evaluation_end_inclusive: "2022-06-30"
+      latest_eligible_training_application: "2020-06-30"
+      frozen_training_label_count: 2510
+      frozen_scored_label_count: 2740
+    - id: 2022_h2
+      origin: "2022-07-01"
+      evaluation_start_inclusive: "2022-07-01"
+      evaluation_end_inclusive: "2022-12-31"
+      latest_eligible_training_application: "2020-12-31"
+      frozen_training_label_count: 5132
+      frozen_scored_label_count: 2525
+  holdout:
+    id: 2024_h2
+    origin: "2024-07-01"
+    evaluation_start_inclusive: "2024-07-01"
+    evaluation_end_inclusive: "2024-12-31"
+    latest_eligible_training_application: "2022-12-31"
+    retrospective: true
+    prior_descriptive_exposure_disclosure_required: true
+  excluded_folds:
+    2023_h1: {from: [selection], reason: outcomes_not_fully_mature_at_holdout_origin}
+    2025_final_test: {from: [selection, tuning, evaluation], reason: consumed_study1_test}
+
+preprocessing:
+  fit_scope: qualifying_training_rows_in_each_fold_only
+  apply_to_scored_rows: unchanged
+  retain_missing_attribute_rows: true
+  identical_cohorts_across_candidates: true
+  set_a:
+    ridge:
+      calendar:
+        fields: [application_month, application_day_of_week, application_quarter]
+        encoder: OneHotEncoder
+        parameters: {handle_unknown: ignore, sparse_output: false}
+      workload:
+        fields: [applications_prior_7d, applications_prior_30d, applications_prior_90d, issuances_prior_30d, issuances_prior_90d]
+        scaler: StandardScaler
+    tree_models:
+      calendar_values: approved_integers
+      workload_values: approved_counts
+      scaling: none
+  attribute_enhanced:
+    preserve_set_a_preprocessing: true
+    categorical:
+      fields: [PermitTypeDesc, PermitClass, OriginalZip]
+      trim_whitespace: true
+      encoder: OneHotEncoder
+      parameters: {handle_unknown: ignore}
+      missing_inputs: [blank, malformed_zip]
+      missing_bucket: Missing
+      rare_nonmissing_training_count_below: 30
+      rare_bucket: Other
+      unseen_nonmissing_bucket: Other
+      keep_missing_and_other_columns_when_absent_in_training: true
+      prevent_bucket_token_collisions: true
+      scaling: none
+    project_cost:
+      field: EstProjectCost
+      parsing: approved_study1_project_cost_rules
+      missing_inputs: [missing, nonfinite, negative]
+      preserve_valid_zero: true
+      transform: log1p
+      missing_indicator: pre_imputation
+      imputation: training_median_on_transformed_scale
+      all_missing_training_fallback_on_transformed_scale: 0
+      ridge_scaler_after_imputation: StandardScaler
+      tree_scaling: none
+      indicator_scaling: none
+
+baselines:
+  global_historical_median:
+    target_scale: raw
+    statistic: median
+    fit_scope: qualifying_training_labels_only
+  permit_type_historical_median:
+    target_scale: raw
+    statistic: group_median
+    fit_scope: qualifying_training_labels_only
+    group_by: PermitTypeDesc
+    trim_whitespace: true
+    minimum_qualifying_training_labels: 30
+    fallback_conditions: [missing, unseen, below_minimum]
+    fallback: global_historical_median
+    pool_rare_types: false
+
+# Configuration lists retain the original within-family order.
+estimator_configurations:
+  ridge:
+    estimator: Ridge
+    configurations:
+      - id: alpha_1
+        parameters: {alpha: 1.0}
+      - id: alpha_10
+        parameters: {alpha: 10.0}
+  random_forest:
+    estimator: RandomForestRegressor
+    shared_parameters: {random_state: 20261203}
+    configurations:
+      - id: depth_12_leaf_5
+        parameters: {n_estimators: 300, max_depth: 12, min_samples_leaf: 5, max_features: 1.0, n_jobs: 1}
+      - id: depth_none_leaf_10
+        parameters: {n_estimators: 300, max_depth: null, min_samples_leaf: 10, max_features: 1.0, n_jobs: 1}
+  xgboost:
+    estimator: XGBRegressor
+    shared_parameters:
+      learning_rate: 0.05
+      min_child_weight: 5
+      subsample: 0.9
+      colsample_bytree: 0.9
+      reg_lambda: 1.0
+      n_jobs: 1
+      tree_method: hist
+      verbosity: 0
+      random_state: 20261203
+    configurations:
+      - id: depth_3
+        parameters: {n_estimators: 300, max_depth: 3}
+      - id: depth_5
+        parameters: {n_estimators: 200, max_depth: 5}
+
+ml_families:
+  ridge: {configuration_group: ridge}
+  random_forest: {configuration_group: random_forest}
+  xgboost_squared_error: {configuration_group: xgboost, objective: "reg:squarederror"}
+  xgboost_absolute_error: {configuration_group: xgboost, objective: "reg:absoluteerror"}
+
+eligible_ml:
+  feature_set: attribute_enhanced
+  candidates:
+    - {family: ridge, configuration_id: alpha_1, target_scale: raw}
+    - {family: ridge, configuration_id: alpha_1, target_scale: log1p}
+    - {family: ridge, configuration_id: alpha_10, target_scale: raw}
+    - {family: ridge, configuration_id: alpha_10, target_scale: log1p}
+    - {family: random_forest, configuration_id: depth_12_leaf_5, target_scale: raw}
+    - {family: random_forest, configuration_id: depth_12_leaf_5, target_scale: log1p}
+    - {family: random_forest, configuration_id: depth_none_leaf_10, target_scale: raw}
+    - {family: random_forest, configuration_id: depth_none_leaf_10, target_scale: log1p}
+    - {family: xgboost_squared_error, configuration_id: depth_3, target_scale: raw}
+    - {family: xgboost_squared_error, configuration_id: depth_3, target_scale: log1p}
+    - {family: xgboost_squared_error, configuration_id: depth_5, target_scale: raw}
+    - {family: xgboost_squared_error, configuration_id: depth_5, target_scale: log1p}
+    - {family: xgboost_absolute_error, configuration_id: depth_3, target_scale: raw}
+    - {family: xgboost_absolute_error, configuration_id: depth_5, target_scale: raw}
+
+diagnostic_ml:
+  feature_set: set_a
+  development_only: true
+  eligible_for_selection: false
+  candidates:
+    - {family: xgboost_absolute_error, configuration_id: depth_3, target_scale: raw}
+    - {family: xgboost_absolute_error, configuration_id: depth_5, target_scale: raw}
+
+matched_comparison:
+  scope: development_only_descriptive
+  folds: [2022_h1, 2022_h2]
+  frozen_scores_path: reports/phase3_development_metrics.json
+  match_on: [model_family, configuration_id, target_scale, fold, identical_cohort]
+  aggregation: recompute_equal_weight_mean_from_fold_scores
+  separate_absolute_error_comparison: match_set_a_and_attribute_enhanced_by_configuration_and_fold
+  reproduction_check:
+    required_before_frozen_score_reuse: true
+    fold: 2022_h1
+    feature_set: set_a
+    frozen_candidate_id: ridge__alpha_1__raw
+    code_path: study2
+    environment: pinned_study1
+    require_identical_fold_assignments_and_scored_label_counts: true
+    expected_mae_days: 94.07763572685054
+    absolute_tolerance_days: 1.0e-6
+    relative_tolerance: 0.0
+    record: [hashes, measured_mae_difference_days]
+    on_failure: block_reuse_and_require_review
+
+prediction_postprocessing:
+  output_scale: calendar_days
+  log_inverse: expm1
+  negative_predictions: clip_to_zero
+  rounding_for_metrics: none
+  nonfinite_predictions: reject
+  upper_cap: none
+
+evaluation:
+  primary_metric: mae_days
+  secondary_metrics: [rmse_days, r2]
+  report_development_mae: [per_fold, equal_weight_mean]
+  holdout:
+    model_roles: [selected_model, global_historical_median, permit_type_historical_median]
+    fit_and_score_each_distinct_specification_once: true
+    report_coverage_and_category_counts_after_authorization: true
+    report_category_error_summaries_where_supported: true
+    report_absolute_and_relative_baseline_differences: true
+    baseline_self_improvement: 0
+    undefined_metrics: {serialized: null, displayed: "N/A"}
+
+selection:
+  metric: mae_days
+  aggregation: equal_weight_mean_over_two_development_folds
+  strongest_baseline: lowest_mean_mae
+  relative_improvement_formula: "(strongest_baseline_mean_mae - candidate_mean_mae) / strongest_baseline_mean_mae"
+  minimum_ml_relative_improvement: {comparison: greater_than_or_equal, fraction: 0.02}
+  require_strictly_lower_mae_than_same_baseline_in_both_folds: true
+  zero_baseline_mean: no_ml_candidate_qualifies
+  among_qualifying_ml_candidates: lowest_mean_mae
+  no_ml_candidate_qualifies: select_strongest_baseline
+  use_full_precision: true
+  exact_ties:
+    family_order: [global_historical_median, permit_type_historical_median, ridge, random_forest, xgboost_squared_error, xgboost_absolute_error]
+    target_scale_order: [raw, log1p]
+    then: earliest_configuration_in_frozen_family_order
+  freeze_before_holdout_access: true
+  holdout_can_change_selection: false
+
+permutation_importance:
+  phase: post_selection_within_single_authorized_holdout_evaluation
+  only_if_selected_model_is_ml: true
+  median_baseline_result: "Not Applicable"
+  require_explicit_diagnostic_scoring_authorization: true
+  rows: qualifying_holdout_labels
+  pipeline: fixed_fitted_pipeline_without_retraining
+  permute: each_of_12_original_predictors_individually_before_preprocessing
+  repeats: 10
+  random_seed: 20261203
+  measure: "permuted MAE minus unpermuted holdout MAE in calendar days"
+  save_aggregates_only: [mean, standard_deviation]
+  can_influence_selection_or_tuning: false
+  limitations: [correlated_predictors, unverified_historical_intake_values]
+
+protection:
+  honor_study1_read_only_paths_and_fingerprints: true
+  paths:
+    configuration: configs/study2_permit_attributes.yaml
+    source_pattern: "src/study2_*.py"
+    aggregate_outputs: reports/study2/
+    private_processed_outputs: data/processed/study2/
+    private_predictions_authorization_and_attempt_receipt: local/study2/
+  private_outputs_must_be_git_ignored: true
+  approved_amendment_and_configuration_committed_before_implementation: true
+  holdout_authorization:
+    status_at_freeze: protected_and_unauthorized
+    require_independent_development_review: true
+    require_separate_one_time_project_owner_approval: true
+    required_record_fields: [owner, approval_date, one_time_scope]
+    explicit_scope_includes_permutation_scoring_if_selected_model_is_ml: true
+    required_sha256:
+      - approved_amendment
+      - candidate_configuration
+      - split_definition
+      - selection_specification
+      - input_artifacts
+      - evaluator_entry_point
+      - evaluator_project_helper_modules
+    verify_before_holdout_outcome_access: true
+    on_fingerprint_mismatch: halt
+    prohibit_before_authorization: [holdout_targets, holdout_label_counts, holdout_coverage, holdout_performance]
+    record_attempt_before_evaluation: true
+    save: [aggregate_results, local_predictions]
+    require_review_before_any_retry: true
+  report_and_notebook_reproduction: use_saved_aggregates_and_figures_without_holdout_rerun
