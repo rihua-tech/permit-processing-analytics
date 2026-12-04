@@ -6,6 +6,13 @@
 *.parquet
 # Local reference documents and original audit backups
 /reference/
+# Local approvals, row-level predictions, and trained model artifacts
+/local/
+/models/
+/reports/predictions/
+*.joblib
+*.pkl
+*.ubj
 # Python and local tooling
 .venv/
 venv/

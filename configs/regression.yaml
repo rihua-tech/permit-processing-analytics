@@ -1,0 +1,129 @@
+version: 1
+phase: phase3_regression_development
+protected_final_test: "Not authorized; development folds only"
+random_seed: 20261203
+
+target:
+  column: DaysToIssuance
+  population: "Valid issuance within the inclusive 18-calendar-month anniversary"
+  scales: [raw, log1p]
+  zero_day_targets: preserve
+
+predictors:
+  source: configs/features.yaml
+  feature_set: A
+  allowlist:
+    - application_month
+    - application_day_of_week
+    - application_quarter
+    - applications_prior_7d
+    - applications_prior_30d
+    - applications_prior_90d
+    - issuances_prior_30d
+    - issuances_prior_90d
+  categorical_for_ridge:
+    - application_month
+    - application_day_of_week
+    - application_quarter
+  numeric_for_ridge:
+    - applications_prior_7d
+    - applications_prior_30d
+    - applications_prior_90d
+    - issuances_prior_30d
+    - issuances_prior_90d
+  evaluation_group_only: PermitTypeDesc
+
+preprocessing:
+  ridge:
+    categorical: "OneHotEncoder(handle_unknown='ignore', sparse_output=False)"
+    numeric: StandardScaler
+    fit_scope: training_fold_only
+  tree_models:
+    calendar_values: approved_integers
+    workload_values: approved_counts
+    scaling: none
+
+prediction_postprocessing:
+  output_scale: calendar_days
+  log_inverse: expm1
+  negative_predictions: clip_to_zero
+  rounding_for_metrics: none
+  nonfinite_predictions: reject
+  upper_cap: none
+
+models:
+  - family: historical_median
+    simplicity_rank: 0
+    target_scales: [raw]
+    configurations:
+      - id: global_median
+        parameters: {}
+  - family: ridge
+    simplicity_rank: 1
+    target_scales: [raw, log1p]
+    configurations:
+      - id: alpha_1
+        parameters:
+          alpha: 1.0
+      - id: alpha_10
+        parameters:
+          alpha: 10.0
+  - family: random_forest
+    simplicity_rank: 2
+    target_scales: [raw, log1p]
+    configurations:
+      - id: depth_12_leaf_5
+        parameters:
+          n_estimators: 300
+          max_depth: 12
+          min_samples_leaf: 5
+          max_features: 1.0
+          n_jobs: 1
+      - id: depth_none_leaf_10
+        parameters:
+          n_estimators: 300
+          max_depth: null
+          min_samples_leaf: 10
+          max_features: 1.0
+          n_jobs: 1
+  - family: xgboost
+    simplicity_rank: 3
+    target_scales: [raw, log1p]
+    configurations:
+      - id: depth_3
+        parameters:
+          n_estimators: 300
+          max_depth: 3
+          learning_rate: 0.05
+          min_child_weight: 5
+          subsample: 0.9
+          colsample_bytree: 0.9
+          reg_lambda: 1.0
+          n_jobs: 1
+          tree_method: hist
+      - id: depth_5
+        parameters:
+          n_estimators: 200
+          max_depth: 5
+          learning_rate: 0.05
+          min_child_weight: 5
+          subsample: 0.9
+          colsample_bytree: 0.9
+          reg_lambda: 1.0
+          n_jobs: 1
+          tree_method: hist
+
+evaluation:
+  primary_metric: mae_days
+  secondary_metrics: [rmse_days, r2]
+  baseline_relative_mae_improvement: "100 * (baseline_mae - candidate_mae) / baseline_mae"
+  aggregate: arithmetic_mean_across_development_folds
+  fold_stability: "population standard deviation and range of fold MAE"
+
+selection:
+  rule: lowest_mean_development_fold_mae
+  exact_tie_breaking:
+    - lower_simplicity_rank
+    - raw_before_log1p
+    - earlier_configuration_order
+  historical_median_eligible: true

@@ -2,7 +2,9 @@
 
 ## Authority and scope
 - Follow the approved `reference/Permit_Processing_Project_Guide_v1.2.docx` (local-only), subject to the explicit strict eligibility correction below. If the guide is unavailable, request it; do not infer missing requirements.
-- Phase 0 and Phase 1 are approved and merged. Phase 2 feature engineering is authorized on branch `phase2/feature-engineering`. Phase 3 and all model training remain unauthorized.
+- Phase 0 through Phase 2 are approved and merged. Phase 3, including Studies 1 and 2, has passed independent technical review and is Project Owner-approved. Study 1 is frozen at `756571eb7163750684786aa7356c00aeda45842c`. Preserve both studies' implementations, official results, and fingerprints.
+- The Project Owner-approved `docs/study2_amendment.md` and its frozen configuration, `configs/study2_permit_attributes.yaml`, supplement Guide v1.2 and the locked Analysis Plan for Study 2 only. The original optional Feature Set B experiment remains unauthorized.
+- The Study 1 2025 H1 test and Study 2 2024 H2 holdout are both consumed under their separate one-time authorizations. Keep both windows and their results out of further model selection, tuning, or evaluation. Phase 4 remains unauthorized until the Project Owner explicitly instructs otherwise.
 - Both regression and weekly time-series forecasting are required in their designated phases. Do not expand the approved scope.
 - Keep the project professional, simple, explainable and reproducible. Do not add unapproved algorithms, infrastructure or dependencies.
 - Stop at each phase gate and obtain explicit reviewer approval before proceeding.
@@ -19,7 +21,7 @@
 - Forecast weekly Building application counts, including applications without issuance; use complete Monday–Sunday weeks. Preserve the distinction between all-permit historical audit statistics and Building-only forecasting.
 
 ## Quality and reporting
-- The approved Phase 0 audit implements all ten corrections in Section 4.2. Reuse its validation logic in Phase 1 and Phase 2, and do not modify its approved outputs.
+- The approved Phase 0 audit implements all ten corrections in Section 4.2. Reuse its validation logic in later phases, and do not modify its approved outputs.
 - Keep functions small, import-safe and testable; use argparse, main(), schema checks and version reporting.
 - Use pinned dependencies, Ruff and pytest; CI must use synthetic fixtures and not require the raw CSV.
 - Report actual results, limitations, mismatches and blockers. If data licensing or the fundamental prediction point cannot be confirmed, report HOLD. Do not claim causal effects or established concept drift from descriptive evidence.
@@ -28,4 +30,5 @@
 ## Git workflow
 - Work on the current phase branch. Keep diffs focused.
 - Do not commit, push, merge, close issues or release without explicit user authorization.
-- Do not self-approve Phase 2, start Phase 3, or train models automatically.
+- Preserve the frozen specifications, aggregate final metrics, and local attempt receipts. Use saved outputs for reporting. Evaluation retries require separate review and explicit fresh Project Owner authorization.
+- Do not self-approve Phase 3 or start Phase 4.

@@ -1,0 +1,272 @@
+{
+  "authorized_fingerprints": {
+    "approved_amendment": "2ab755b94da19b66340132c5536f903c745ccc07dd5b77013ca535b50b9e8bcc",
+    "candidate_configuration": "7459a169f443de654c2661033582edbdc1ad8da1114ddc734c8ecd8c9bca0a31",
+    "evaluator_entry_point": "555511be305e417edf34740e08cd41b9260653b9151293341caf83cff1a0f7de",
+    "evaluator_project_helper_modules": {
+      "audit/phase0_audit.py": "da88807b70772f44264cedc594c3a627d1f2401aa6faabf4011bcea76de868ef",
+      "src/phase1_cleaning.py": "8f21d12a6e251a0af005a8b520a5af18a69384d79e120d8edb1d99e262f0456b",
+      "src/phase2_features.py": "bb67f08fa2e429e12db2c619241e057608c94ae251162b92819cb9bc200e8f78",
+      "src/phase3_regression.py": "713b9d53052dda0b447874d25357162cbd99ee6bf665fc573961e68955e666e8",
+      "src/study2_data.py": "4c32274d8593bc6ed8d4b8acdbdbfe0f47fedd0d9239d2ace2ae3d93281bd5c1",
+      "src/study2_development.py": "d9e759cb06562aa623e2eb2a3eac26a7872cca730af077825708e128f3aa1a1c",
+      "src/study2_models.py": "f4ac47eaa713eff08c2baf06b49638622b6a5f5bfe388c14a103885fb193ca10",
+      "src/study2_reporting.py": "698b448107ea4c3e53bbba1c808889305fa27effd84675f9320c0215208bd754",
+      "src/temporal_splits.py": "7f3857a74d796cc7c10d99e88ebcec2a53d90e26f786d5ef49d8649a43a31164"
+    },
+    "input_artifacts": {
+      "assignments_sha256": "3d3fb28fccf1b2254a7f517006dfc3de4bbb3cd8048c880bb0d461de32e9d816",
+      "feature_configuration_sha256": "872ce165ff43d4f134744c7c813e885a256b18c0316604b171996d8d4af0aa50",
+      "features_sha256": "f758fd6399346635a7d4d85ef6de1a63b1053d072c965dc1b99d521df122dd94",
+      "metadata_sha256": "5c7b6f5913499aa5268908cab740b554a056351600262fb8fc9a8db610fc4a58",
+      "phase2_summary_sha256": "49c4a2908d8d407769b212418a7b09893f66a3ccd611a1f6f4c65b19e0f2405a",
+      "raw_csv_sha256": "5e792e68aca5440662bac3678334a3a2be782f02618a1cd1dc9602d42e0cfae4",
+      "split_configuration_sha256": "eb28bd423bd7191cc27f891415fb60b7859b0f212eee2c0109d74f12c9764bc5"
+    },
+    "selection_specification": "16aaa9abab47b530c78a5f2ca26af41e75544bcd75a1699f40312a9cd08b12ff",
+    "split_definition": "c9da50bed1508935af83973d891e0c19d7f0b535d89c06211cde2444f9cf99f3"
+  },
+  "category_metrics": [
+    {
+      "applications": 2033,
+      "coverage": 0.9188391539596655,
+      "metrics": {
+        "attribute_enhanced__xgboost_absolute_error__depth_3__raw": {
+          "mae_days": 52.941914673380126,
+          "r2": 0.04835547969421683,
+          "rmse_days": 87.60857073229414
+        },
+        "global_historical_median": {
+          "mae_days": 62.20235546038544,
+          "r2": -0.06001045539372729,
+          "rmse_days": 92.46221521232347
+        },
+        "permit_type_historical_median": {
+          "mae_days": 62.436830835117775,
+          "r2": -0.21871579197217983,
+          "rmse_days": 99.14263080012564
+        }
+      },
+      "permit_category": "Addition/Alteration",
+      "qualifying_labels": 1868
+    },
+    {
+      "applications": 11,
+      "coverage": 0.8181818181818182,
+      "metrics": {
+        "attribute_enhanced__xgboost_absolute_error__depth_3__raw": {
+          "mae_days": 65.72987365722656,
+          "r2": -0.022111032839611244,
+          "rmse_days": 86.03840775318932
+        },
+        "global_historical_median": {
+          "mae_days": 69.66666666666667,
+          "r2": -0.1365215464339289,
+          "rmse_days": 90.7260834722971
+        },
+        "permit_type_historical_median": {
+          "mae_days": 70.22222222222223,
+          "r2": -0.1833901540979137,
+          "rmse_days": 92.57789512981307
+        }
+      },
+      "permit_category": "Change of Use Only - No Construction",
+      "qualifying_labels": 9
+    },
+    {
+      "applications": 602,
+      "coverage": 0.7857142857142857,
+      "metrics": {
+        "attribute_enhanced__xgboost_absolute_error__depth_3__raw": {
+          "mae_days": 75.77712405408411,
+          "r2": 0.13163146682334026,
+          "rmse_days": 99.52096972575724
+        },
+        "global_historical_median": {
+          "mae_days": 160.3044397463002,
+          "r2": -2.126720203573212,
+          "rmse_days": 188.8456868612275
+        },
+        "permit_type_historical_median": {
+          "mae_days": 88.06553911205074,
+          "r2": -0.06512171282236134,
+          "rmse_days": 110.22044986621293
+        }
+      },
+      "permit_category": "New",
+      "qualifying_labels": 473
+    },
+    {
+      "applications": 47,
+      "coverage": 0.6382978723404256,
+      "metrics": {
+        "attribute_enhanced__xgboost_absolute_error__depth_3__raw": {
+          "mae_days": 60.24231713612874,
+          "r2": -1.4728427785631837,
+          "rmse_days": 68.90368645496306
+        },
+        "global_historical_median": {
+          "mae_days": 40.7,
+          "r2": -0.08400768772689493,
+          "rmse_days": 45.620536311329495
+        },
+        "permit_type_historical_median": {
+          "mae_days": 30.833333333333332,
+          "r2": -0.04504820454770386,
+          "rmse_days": 44.79322865493548
+        }
+      },
+      "permit_category": "Temporary",
+      "qualifying_labels": 30
+    },
+    {
+      "applications": 84,
+      "coverage": 0.9285714285714286,
+      "metrics": {
+        "attribute_enhanced__xgboost_absolute_error__depth_3__raw": {
+          "mae_days": 25.44177159284934,
+          "r2": -0.09143726368139116,
+          "rmse_days": 36.706885560291404
+        },
+        "global_historical_median": {
+          "mae_days": 27.358974358974358,
+          "r2": -0.021516251024526367,
+          "rmse_days": 35.51164489399108
+        },
+        "permit_type_historical_median": {
+          "mae_days": 24.615384615384617,
+          "r2": -0.11367329233630352,
+          "rmse_days": 37.07891791633291
+        }
+      },
+      "permit_category": "Tenant Improvment",
+      "qualifying_labels": 78
+    }
+  ],
+  "counts": {
+    "evaluation_application": 2777,
+    "evaluation_label": 2458,
+    "training_application": 18189,
+    "training_label": 15964
+  },
+  "coverage": 0.8851278357940223,
+  "label": "retrospective, field-availability assumption",
+  "metrics": {
+    "attribute_enhanced__xgboost_absolute_error__depth_3__raw": {
+      "baseline_comparisons": {
+        "global_historical_median": {
+          "mae_improvement_days": 23.14020632681163,
+          "relative_mae_improvement": 0.2901970773025663
+        },
+        "permit_type_historical_median": {
+          "mae_improvement_days": 9.21180925602237,
+          "relative_mae_improvement": 0.13997321500026574
+        }
+      },
+      "mae_days": 56.59941938514931,
+      "r2": 0.3034867179938858,
+      "rmse_days": 88.69438325549861
+    },
+    "global_historical_median": {
+      "baseline_comparisons": {
+        "global_historical_median": {
+          "mae_improvement_days": 0.0,
+          "relative_mae_improvement": 0.0
+        },
+        "permit_type_historical_median": {
+          "mae_improvement_days": -13.92839707078926,
+          "relative_mae_improvement": -0.21164165079993078
+        }
+      },
+      "mae_days": 79.73962571196094,
+      "r2": -0.19133404607330617,
+      "rmse_days": 115.99738360170461
+    },
+    "permit_type_historical_median": {
+      "baseline_comparisons": {
+        "global_historical_median": {
+          "mae_improvement_days": 13.92839707078926,
+          "relative_mae_improvement": 0.1746734693877551
+        },
+        "permit_type_historical_median": {
+          "mae_improvement_days": 0.0,
+          "relative_mae_improvement": 0.0
+        }
+      },
+      "mae_days": 65.81122864117168,
+      "r2": 0.12282153515863092,
+      "rmse_days": 99.53490296401223
+    }
+  },
+  "permutation_importance": [
+    {
+      "mean_mae_increase_days": 0.027698163445311508,
+      "predictor": "application_month",
+      "std_mae_increase_days": 0.012252996458868539
+    },
+    {
+      "mean_mae_increase_days": 0.008662560090355953,
+      "predictor": "application_day_of_week",
+      "std_mae_increase_days": 0.014091501989056189
+    },
+    {
+      "mean_mae_increase_days": -0.0012825751211863689,
+      "predictor": "application_quarter",
+      "std_mae_increase_days": 0.003102152194116823
+    },
+    {
+      "mean_mae_increase_days": 0.07857967726492135,
+      "predictor": "applications_prior_7d",
+      "std_mae_increase_days": 0.04131571002301301
+    },
+    {
+      "mean_mae_increase_days": 0.0300551540421381,
+      "predictor": "applications_prior_30d",
+      "std_mae_increase_days": 0.03130484872373703
+    },
+    {
+      "mean_mae_increase_days": 0.005530353471564098,
+      "predictor": "applications_prior_90d",
+      "std_mae_increase_days": 0.006636039429963313
+    },
+    {
+      "mean_mae_increase_days": 0.024511516145832957,
+      "predictor": "issuances_prior_30d",
+      "std_mae_increase_days": 0.021209824912844767
+    },
+    {
+      "mean_mae_increase_days": -0.002773917877729559,
+      "predictor": "issuances_prior_90d",
+      "std_mae_increase_days": 0.0036445561852055364
+    },
+    {
+      "mean_mae_increase_days": 12.415812401976392,
+      "predictor": "PermitTypeDesc",
+      "std_mae_increase_days": 0.6780292255446009
+    },
+    {
+      "mean_mae_increase_days": 1.4180614643953782,
+      "predictor": "PermitClass",
+      "std_mae_increase_days": 0.12812697462621242
+    },
+    {
+      "mean_mae_increase_days": 0.6808786988817424,
+      "predictor": "OriginalZip",
+      "std_mae_increase_days": 0.07437002773295726
+    },
+    {
+      "mean_mae_increase_days": 20.770782102757657,
+      "predictor": "EstProjectCost",
+      "std_mae_increase_days": 0.5925900602941256
+    }
+  ],
+  "predictions_sha256": "d821f0f0c45c06ca95d4a540b09340005a7d71d5ca1760f06749092af44a391d",
+  "receipt": {
+    "authorization_sha256": "f3a1062717a38474fc23fa51000c26a8456dcadba879a6d35140795c79af9579",
+    "label": "retrospective, field-availability assumption",
+    "selection_sha256": "16aaa9abab47b530c78a5f2ca26af41e75544bcd75a1699f40312a9cd08b12ff",
+    "started_at_utc": "2026-12-04T21:19:59.899276+00:00"
+  },
+  "selected_id": "attribute_enhanced__xgboost_absolute_error__depth_3__raw",
+  "status": "completed"
+}

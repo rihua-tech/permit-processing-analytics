@@ -1,0 +1,115 @@
+{
+  "all_candidate_mean_mae_days": {
+    "historical_median__global_median__raw": 86.78751482935833,
+    "random_forest__depth_12_leaf_5__log1p": 90.35326983004568,
+    "random_forest__depth_12_leaf_5__raw": 91.02687366438431,
+    "random_forest__depth_none_leaf_10__log1p": 90.29926736340822,
+    "random_forest__depth_none_leaf_10__raw": 90.97493624752819,
+    "ridge__alpha_10__log1p": 90.43541751311835,
+    "ridge__alpha_10__raw": 91.98087269159329,
+    "ridge__alpha_1__log1p": 90.5484404883742,
+    "ridge__alpha_1__raw": 92.04124545216159,
+    "xgboost__depth_3__log1p": 90.62133432810985,
+    "xgboost__depth_3__raw": 92.04050515838237,
+    "xgboost__depth_5__log1p": 90.42229914741104,
+    "xgboost__depth_5__raw": 91.34133139827782
+  },
+  "approved_input_artifact_fingerprints": {
+    "assignments_sha256": "3d3fb28fccf1b2254a7f517006dfc3de4bbb3cd8048c880bb0d461de32e9d816",
+    "feature_configuration_sha256": "872ce165ff43d4f134744c7c813e885a256b18c0316604b171996d8d4af0aa50",
+    "features_sha256": "f758fd6399346635a7d4d85ef6de1a63b1053d072c965dc1b99d521df122dd94",
+    "metadata_sha256": "5c7b6f5913499aa5268908cab740b554a056351600262fb8fc9a8db610fc4a58",
+    "phase2_summary_sha256": "49c4a2908d8d407769b212418a7b09893f66a3ccd611a1f6f4c65b19e0f2405a",
+    "raw_csv_bytes": 103784673,
+    "raw_csv_sha256": "5e792e68aca5440662bac3678334a3a2be782f02618a1cd1dc9602d42e0cfae4",
+    "split_configuration_sha256": "eb28bd423bd7191cc27f891415fb60b7859b0f212eee2c0109d74f12c9764bc5"
+  },
+  "configuration_sha256": "5c1524e468c646843b8802a4ad84f908a60299694ec3512d16413b58aff78f0c",
+  "dependency_versions": {
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.6",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "python": "3.12.10",
+    "scikit-learn": "1.6.1",
+    "xgboost": "2.1.4"
+  },
+  "generated_on": "2026-12-03",
+  "phase": "Phase 3 regression development",
+  "predictor_allowlist": [
+    "application_month",
+    "application_day_of_week",
+    "application_quarter",
+    "applications_prior_7d",
+    "applications_prior_30d",
+    "applications_prior_90d",
+    "issuances_prior_30d",
+    "issuances_prior_90d"
+  ],
+  "protected_final_test_accessed": false,
+  "review_status": "pending final-test authorization review",
+  "schema_version": 1,
+  "selected": {
+    "candidate_id": "historical_median__global_median__raw",
+    "configuration_id": "global_median",
+    "development_fold_metrics": [
+      {
+        "baseline_relative_mae_improvement_percent": 0.0,
+        "fold": "2022_h1",
+        "mae_days": 88.93029197080293,
+        "r2": -0.2699860320718732,
+        "rmse_days": 136.6808673115996
+      },
+      {
+        "baseline_relative_mae_improvement_percent": 0.0,
+        "fold": "2022_h2",
+        "mae_days": 90.71960396039604,
+        "r2": -0.27306320323318345,
+        "rmse_days": 137.7160790025681
+      },
+      {
+        "baseline_relative_mae_improvement_percent": 0.0,
+        "fold": "2023_h1",
+        "mae_days": 80.71264855687606,
+        "r2": -0.21278893893114592,
+        "rmse_days": 125.8461463322946
+      }
+    ],
+    "hyperparameters": {},
+    "mae_population_std_days": 4.357247565488447,
+    "mae_range_days": 10.006955403519981,
+    "mean_development_mae_days": 86.78751482935833,
+    "mean_fold_level_relative_mae_improvement_percent": 0.0,
+    "model_family": "historical_median",
+    "prediction_postprocessing": {
+      "log_inverse": "expm1",
+      "negative_predictions": "clip_to_zero",
+      "nonfinite_predictions": "reject",
+      "output_scale": "calendar_days",
+      "rounding_for_metrics": "none",
+      "upper_cap": "none"
+    },
+    "predictor_allowlist": [
+      "application_month",
+      "application_day_of_week",
+      "application_quarter",
+      "applications_prior_7d",
+      "applications_prior_30d",
+      "applications_prior_90d",
+      "issuances_prior_30d",
+      "issuances_prior_90d"
+    ],
+    "preprocessing": {
+      "fit_scope": "global median of qualifying training-fold labels only",
+      "type": "none"
+    },
+    "random_seed": 20261203,
+    "target_scale": "raw"
+  },
+  "selection_rationale": "Lowest arithmetic mean MAE across the three approved development folds; exact ties use the frozen simplicity, target-scale, and configuration order.",
+  "target": {
+    "column": "DaysToIssuance",
+    "definition": "Valid issuance within the inclusive 18-calendar-month anniversary",
+    "metric_scale": "calendar days"
+  }
+}

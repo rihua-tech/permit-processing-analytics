@@ -7,15 +7,28 @@ A reproducible Data Science portfolio project using Seattle Building Permits dat
 - Regression: estimate calendar days to issuance, conditional on valid issuance within 18 calendar months of application.
 - Time-series forecasting: predict next week's Building permit application volume, regardless of issuance outcome.
 
-## Current status: Phase 2 implemented, ready for technical review
+## Phase 3 regression complete
 
-Phase 0 and Phase 1 are approved and merged. Phase 2 implements the locked Feature Set A,
-the optional retrospective Feature Set B registry, historical workload features, and strict
-calendar-month temporal splits. See the [Phase 2 report](reports/phase2_feature_report.md) and
-[aggregate summary](reports/phase2_feature_summary.json).
+Both studies passed independent technical review and received Project Owner approval.
+Each used strict training eligibility, `AppliedDate + 18 calendar months < T`, and a separate,
+one-time protected evaluation. The target is conditional on valid issuance within 18 months.
 
-Dataset feasibility remains **CONDITIONAL GO**. Regression training eligibility is strictly
-`AppliedDate + 18 calendar months < T`. Phase 3 and model training are not authorized.
+| Study | Selected model and development MAE | Protected evaluation MAE | Label coverage |
+|---|---|---|---|
+| Study 1 | Global Historical Median, 86.788 days across three folds | 69.867 days on the 2025 H1 test, using a 49-day prediction | 2,071 of 2,305 (89.85%) |
+| Study 2 | Attribute-enhanced XGBoost with absolute error, 65.304 days across two folds | 56.599 days on the retrospective 2024 H2 holdout | 2,458 of 2,777 (88.51%) |
+
+On the Study 2 holdout, the selected model reduced MAE by **29.02%** against the Global
+Historical Median (79.740 days) and **14.00%** against the Permit-Type Historical Median
+(65.811 days). Study 2 is subject to the **retrospective, field-availability assumption**.
+Historical intake-time values were unverified. Matched feature comparisons used development
+folds only, and the studies used different protected windows. Dataset feasibility remains
+**CONDITIONAL GO**.
+
+- [Phase 3 summary](docs/phase3_regression_summary.md)
+- Study 1 [report](reports/phase3_regression_report.md) and [notebook](notebooks/phase3_regression.ipynb)
+- Study 2 [development report](reports/study2/development_report.md), [development notebook](notebooks/study2_permit_attributes.ipynb), [holdout report](reports/study2/final_report.md), and [holdout notebook](notebooks/study2_final_evaluation.ipynb)
+- Development reproduction for [Study 1](#reproduce-phase-3-development-in-scratch-directories) and [Study 2](docs/study2_development_workflow.md)
 
 ## Local setup
 
@@ -39,6 +52,9 @@ python -m src.phase1_cleaning
 jupyter execute notebooks/phase1_cleaning_eda.ipynb --inplace --timeout=180
 python -m src.phase2_features
 python -m src.temporal_splits
+python -m ipykernel install --sys-prefix --name permit-processing-312
+$env:PYTHONUTF8 = "1"
+jupyter execute notebooks/phase3_regression.ipynb --inplace --timeout=180 --kernel_name=permit-processing-312
 python -m ruff check .
 python -m ruff format --check .
 python -m pytest -q
@@ -58,6 +74,30 @@ metadata, and temporal split assignments. The standalone split command reproduce
 file from the local metadata. `configs/features.yaml` is the explicit predictor registry;
 `configs/temporal_splits.yaml` preserves the locked regression folds and the Phase 4 forecasting
 dates without implementing forecasting.
+
+The Phase 3 notebooks display saved aggregates and figures. Row-level predictions,
+authorizations, and attempt receipts are Git-ignored under `local/`. These editable local records
+support the record of one authorized evaluation per study. Both protected windows are consumed.
+
+### Reproduce Phase 3 development in scratch directories
+
+From the project root in PowerShell, with the Python 3.12 environment active, choose a fresh
+run directory and pass all four output options:
+
+```powershell
+$run = "local/phase3-reproductions/run-01"
+python -m src.phase3_regression `
+  --metrics-output "$run/development_metrics.json" `
+  --selection-output "$run/model_selection.json" `
+  --report-output "$run/regression_report.md" `
+  --figure-dir "$run/figures"
+```
+
+For Study 2, use `python -m src.study2_development --output-dir local/study2/reproduction-01`.
+Use a fresh scratch directory for each development run. Both development CLIs reject writes
+that would overwrite the frozen official outputs.
+
+For final results, use the saved reports and notebooks linked above.
 
 ## Roadmap
 
