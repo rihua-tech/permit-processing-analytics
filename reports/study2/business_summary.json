@@ -1,0 +1,222 @@
+{
+  "analysis_scope": "descriptive analysis of saved Study 2 holdout predictions only",
+  "by_permit_type": [
+    {
+      "actual_processing_days": {
+        "maximum": 546.0,
+        "mean": 70.0,
+        "median": 40.0,
+        "minimum": 0.0,
+        "p10": 0.0,
+        "p25": 2.0,
+        "p75": 101.25,
+        "p90": 189.0
+      },
+      "applications": 2033,
+      "applications_without_qualifying_issuance": 165,
+      "evaluable_samples": 1868,
+      "label_coverage": 0.9188391539596655,
+      "mean_absolute_error_days": 52.941914673380126,
+      "mean_actual_minus_predicted_days": 25.048057006887404,
+      "overprediction_share": 0.5187366167023555,
+      "permit_type": "Addition/Alteration",
+      "predicted_processing_days": {
+        "maximum": 186.49234008789065,
+        "mean": 44.951942993112596,
+        "median": 35.718719482421875,
+        "minimum": 0.0,
+        "p10": 4.766331911087038,
+        "p25": 13.526191711425781,
+        "p75": 73.91593170166016,
+        "p90": 93.37642364501953
+      },
+      "within_30_days_count": 938,
+      "within_30_days_share": 0.5021413276231264
+    },
+    {
+      "actual_processing_days": {
+        "maximum": 278.0,
+        "mean": 79.44444444444444,
+        "median": 88.0,
+        "minimum": 0.0,
+        "p10": 0.0,
+        "p25": 3.0,
+        "p75": 109.0,
+        "p90": 157.20000000000002
+      },
+      "applications": 11,
+      "applications_without_qualifying_issuance": 2,
+      "evaluable_samples": 9,
+      "label_coverage": 0.8181818181818182,
+      "mean_absolute_error_days": 65.72987365722656,
+      "mean_actual_minus_predicted_days": 25.131823857625324,
+      "overprediction_share": 0.3333333333333333,
+      "permit_type": "Change of Use Only - No Construction",
+      "predicted_processing_days": {
+        "maximum": 96.85796356201172,
+        "mean": 54.31262058681912,
+        "median": 50.3164291381836,
+        "minimum": 13.045090675354004,
+        "p10": 14.189374732971192,
+        "p25": 31.417797088623047,
+        "p75": 75.78816986083984,
+        "p90": 89.59946746826172
+      },
+      "within_30_days_count": 2,
+      "within_30_days_share": 0.2222222222222222
+    },
+    {
+      "actual_processing_days": {
+        "maximum": 546.0,
+        "mean": 203.7463002114165,
+        "median": 190.0,
+        "minimum": 0.0,
+        "p10": 90.2,
+        "p25": 134.0,
+        "p75": 249.0,
+        "p90": 378.8
+      },
+      "applications": 602,
+      "applications_without_qualifying_issuance": 129,
+      "evaluable_samples": 473,
+      "label_coverage": 0.7857142857142857,
+      "mean_absolute_error_days": 75.77712405408411,
+      "mean_actual_minus_predicted_days": -15.405539974349743,
+      "overprediction_share": 0.678646934460888,
+      "permit_type": "New",
+      "predicted_processing_days": {
+        "maximum": 354.1568603515625,
+        "mean": 219.15184018576625,
+        "median": 222.2545623779297,
+        "minimum": 25.10382080078125,
+        "p10": 199.14333801269532,
+        "p25": 207.51634216308597,
+        "p75": 236.24072265625,
+        "p90": 256.4019348144531
+      },
+      "within_30_days_count": 133,
+      "within_30_days_share": 0.28118393234672306
+    },
+    {
+      "actual_processing_days": {
+        "maximum": 126.0,
+        "mean": 35.3,
+        "median": 15.0,
+        "minimum": 0.0,
+        "p10": 2.700000000000001,
+        "p25": 3.0,
+        "p75": 40.75,
+        "p90": 126.0
+      },
+      "applications": 47,
+      "applications_without_qualifying_issuance": 17,
+      "evaluable_samples": 30,
+      "label_coverage": 0.6382978723404256,
+      "mean_absolute_error_days": 60.24231713612874,
+      "mean_actual_minus_predicted_days": -29.510705757141114,
+      "overprediction_share": 0.8,
+      "permit_type": "Temporary",
+      "predicted_processing_days": {
+        "maximum": 136.04336547851562,
+        "mean": 64.81070575714111,
+        "median": 45.68538284301758,
+        "minimum": 15.064109802246094,
+        "p10": 25.94546413421631,
+        "p25": 34.70090675354004,
+        "p75": 96.59078407287599,
+        "p90": 119.16667938232422
+      },
+      "within_30_days_count": 8,
+      "within_30_days_share": 0.26666666666666666
+    },
+    {
+      "actual_processing_days": {
+        "maximum": 167.0,
+        "mean": 42.84615384615385,
+        "median": 34.0,
+        "minimum": 2.0,
+        "p10": 8.7,
+        "p25": 19.5,
+        "p75": 53.0,
+        "p90": 99.3
+      },
+      "applications": 84,
+      "applications_without_qualifying_issuance": 6,
+      "evaluable_samples": 78,
+      "label_coverage": 0.9285714285714286,
+      "mean_absolute_error_days": 25.44177159284934,
+      "mean_actual_minus_predicted_days": 8.06660296366765,
+      "overprediction_share": 0.5256410256410257,
+      "permit_type": "Tenant Improvment",
+      "predicted_processing_days": {
+        "maximum": 82.42169189453125,
+        "mean": 34.7795508824862,
+        "median": 30.909388542175293,
+        "minimum": 9.066965103149414,
+        "p10": 24.054774856567384,
+        "p25": 25.992505073547363,
+        "p75": 35.299038887023926,
+        "p90": 60.41313972473144
+      },
+      "within_30_days_count": 61,
+      "within_30_days_share": 0.782051282051282
+    }
+  ],
+  "holdout_window": "2024-07-01 through 2024-12-31",
+  "overall": {
+    "actual_processing_days": {
+      "maximum": 546.0,
+      "mean": 94.48657445077299,
+      "median": 60.0,
+      "minimum": 0.0,
+      "p10": 0.0,
+      "p25": 5.0,
+      "p75": 148.0,
+      "p90": 242.0
+    },
+    "applications": 2777,
+    "applications_without_qualifying_issuance": 319,
+    "evaluable_samples": 2458,
+    "label_coverage": 0.8851278357940223,
+    "predicted_processing_days": {
+      "maximum": 354.1568603515625,
+      "mean": 78.42757918870272,
+      "median": 49.27812576293945,
+      "minimum": 0.0,
+      "p10": 8.59285640716553,
+      "p25": 16.29291343688965,
+      "p75": 95.61379623413087,
+      "p90": 221.74776916503905
+    },
+    "prediction_error_days": {
+      "maximum_absolute_error": 515.2215542793274,
+      "mean_absolute_error": 56.59941938514931,
+      "mean_actual_minus_predicted": 16.058995262070265,
+      "median_absolute_error": 34.11967849731447,
+      "median_actual_minus_predicted": -3.4653220176696635,
+      "p75_absolute_error": 75.29054069519043,
+      "p90_absolute_error": 135.86825218200693,
+      "r2": 0.3034867179938858,
+      "rmse_days": 88.69438325549861,
+      "within_30_days_count": 1142,
+      "within_30_days_share": 0.4646053702196908,
+      "within_60_days_count": 1686,
+      "within_60_days_share": 0.6859235150528885,
+      "within_90_days_count": 1990,
+      "within_90_days_share": 0.8096013018714402
+    }
+  },
+  "runtime_versions": {
+    "matplotlib": "3.10.6",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "python": "3.12.10"
+  },
+  "selected_model_id": "attribute_enhanced__xgboost_absolute_error__depth_3__raw",
+  "source_fingerprints": {
+    "holdout_metrics_sha256": "e6becad49e85ddc63bc3a068e23e66e56ad782dd9127937b7a99d686f868ff5a",
+    "saved_predictions_sha256": "d821f0f0c45c06ca95d4a540b09340005a7d71d5ca1760f06749092af44a391d"
+  },
+  "status": "completed",
+  "study_label": "retrospective, field-availability assumption"
+}
