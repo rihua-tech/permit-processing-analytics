@@ -2,9 +2,9 @@
 
 ## Authority and scope
 - Follow the approved `reference/Permit_Processing_Project_Guide_v1.2.docx` (local-only), subject to the explicit strict eligibility correction below. If the guide is unavailable, request it; do not infer missing requirements.
-- Phase 0 through Phase 2 are approved and merged. Phase 3 Study 1 is complete, Project Owner-approved, and frozen at `756571eb7163750684786aa7356c00aeda45842c`. Preserve its implementation, official results, and fingerprints.
-- The Project Owner-approved `docs/study2_amendment.md` and its frozen configuration, `configs/study2_permit_attributes.yaml`, supplement Guide v1.2 and the locked Analysis Plan for Study 2 only. Study 2 development requires a separate implementation instruction. The original optional Feature Set B experiment remains unauthorized.
-- The Study 2 2024 H2 holdout is protected and remains unauthorized. Holdout evaluation requires independent development review and separate one-time Project Owner authorization. The consumed Study 1 2025 H1 test and its results must not be reused as Study 2 selection, tuning, or evaluation data. Phase 4 remains unauthorized.
+- Phase 0 through Phase 2 are approved and merged. Phase 3, including Studies 1 and 2, has passed independent technical review and is Project Owner-approved. Study 1 is frozen at `756571eb7163750684786aa7356c00aeda45842c`. Preserve both studies' implementations, official results, and fingerprints.
+- The Project Owner-approved `docs/study2_amendment.md` and its frozen configuration, `configs/study2_permit_attributes.yaml`, supplement Guide v1.2 and the locked Analysis Plan for Study 2 only. The original optional Feature Set B experiment remains unauthorized.
+- The Study 1 2025 H1 test and Study 2 2024 H2 holdout are both consumed under their separate one-time authorizations. Keep both windows and their results out of further model selection, tuning, or evaluation. Phase 4 remains unauthorized until the Project Owner explicitly instructs otherwise.
 - Both regression and weekly time-series forecasting are required in their designated phases. Do not expand the approved scope.
 - Keep the project professional, simple, explainable and reproducible. Do not add unapproved algorithms, infrastructure or dependencies.
 - Stop at each phase gate and obtain explicit reviewer approval before proceeding.
@@ -30,5 +30,5 @@
 ## Git workflow
 - Work on the current phase branch. Keep diffs focused.
 - Do not commit, push, merge, close issues or release without explicit user authorization.
-- Preserve the frozen specification, aggregate final metrics, and local attempt receipt. Use saved outputs for reporting. Any repeat evaluation requires explicit review and fresh authorization.
+- Preserve the frozen specifications, aggregate final metrics, and local attempt receipts. Use saved outputs for reporting. Evaluation retries require separate review and explicit fresh Project Owner authorization.
 - Do not self-approve Phase 3 or start Phase 4.

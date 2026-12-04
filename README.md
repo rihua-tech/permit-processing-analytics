@@ -7,26 +7,28 @@ A reproducible Data Science portfolio project using Seattle Building Permits dat
 - Regression: estimate calendar days to issuance, conditional on valid issuance within 18 calendar months of application.
 - Time-series forecasting: predict next week's Building permit application volume, regardless of issuance outcome.
 
-## Phase 3 Step B awaits final technical review
+## Phase 3 regression complete
 
-Phase 0 through Phase 2 are approved and merged. Phase 3 compares the four locked regression
-families on the three approved temporal development folds. Independent review approved the global
-Historical Median, which had 86.788 days mean development MAE. The best ML candidate was log-scale
-Random Forest at 90.299 days.
+Both studies passed independent technical review and received Project Owner approval.
+Each used strict training eligibility, `AppliedDate + 18 calendar months < T`, and a separate,
+one-time protected evaluation. The target is conditional on valid issuance within 18 months.
 
-The project owner authorized one protected evaluation on 2026-12-04. The fitted median was
-49 calendar days. Final MAE was 69.867 days, RMSE was 103.320 days, and R² was −0.120 across
-2,071 of 2,305 applications (89.85% label coverage). The constant provides a planning reference
-for the conditional cohort and has limited value for individual estimates.
-See the [Phase 3 report](reports/phase3_regression_report.md),
-[final metrics](reports/phase3_final_test_metrics.json),
-[development metrics](reports/phase3_development_metrics.json), and
-[frozen selection](reports/phase3_model_selection.json).
+| Study | Selected model and development MAE | Protected evaluation MAE | Label coverage |
+|---|---|---|---|
+| Study 1 | Global Historical Median, 86.788 days across three folds | 69.867 days on the 2025 H1 test, using a 49-day prediction | 2,071 of 2,305 (89.85%) |
+| Study 2 | Attribute-enhanced XGBoost with absolute error, 65.304 days across two folds | 56.599 days on the retrospective 2024 H2 holdout | 2,458 of 2,777 (88.51%) |
 
-Dataset feasibility remains **CONDITIONAL GO**. Regression training eligibility is strictly
-`AppliedDate + 18 calendar months < T`. The frozen selection and configuration SHA-256 hashes
-identify the exact bytes covered by the authorization. Version-control evidence cannot
-independently establish that the configuration predates every development evaluation.
+On the Study 2 holdout, the selected model reduced MAE by **29.02%** against the Global
+Historical Median (79.740 days) and **14.00%** against the Permit-Type Historical Median
+(65.811 days). Study 2 is subject to the **retrospective, field-availability assumption**.
+Historical intake-time values were unverified. Matched feature comparisons used development
+folds only, and the studies used different protected windows. Dataset feasibility remains
+**CONDITIONAL GO**.
+
+- [Phase 3 summary](docs/phase3_regression_summary.md)
+- Study 1 [report](reports/phase3_regression_report.md) and [notebook](notebooks/phase3_regression.ipynb)
+- Study 2 [development report](reports/study2/development_report.md), [development notebook](notebooks/study2_permit_attributes.ipynb), [holdout report](reports/study2/final_report.md), and [holdout notebook](notebooks/study2_final_evaluation.ipynb)
+- Development reproduction for [Study 1](#reproduce-phase-3-development-in-scratch-directories) and [Study 2](docs/study2_development_workflow.md)
 
 ## Local setup
 
@@ -73,16 +75,11 @@ file from the local metadata. `configs/features.yaml` is the explicit predictor 
 `configs/temporal_splits.yaml` preserves the locked regression folds and the Phase 4 forecasting
 dates without implementing forecasting.
 
-The development job verified the raw and Phase 2 fingerprints, row alignment, predictor allowlist,
-and split counts before training. Preserve its frozen outputs for review. The guarded
-`src.phase3_final_evaluation` entry point validated the local authorization and frozen inputs.
-The authorization, attempt receipt, and row-level predictions are Git-ignored under `local/`.
-The saved metrics and local records are consistent with one completed evaluation. The local
-authorization and receipt are editable files and do not constitute an immutable external audit
-log. The notebook displays the aggregate results and figures without loading local rows or
-fitting a model.
+The Phase 3 notebooks display saved aggregates and figures. Row-level predictions,
+authorizations, and attempt receipts are Git-ignored under `local/`. These editable local records
+support the record of one authorized evaluation per study. Both protected windows are consumed.
 
-### Reproduce Phase 3 in a separate directory
+### Reproduce Phase 3 development in scratch directories
 
 From the project root in PowerShell, with the Python 3.12 environment active, choose a fresh
 run directory and pass all four output options:
@@ -96,14 +93,11 @@ python -m src.phase3_regression `
   --figure-dir "$run/figures"
 ```
 
-The development CLI checks all destinations before loading data or fitting models. It rejects
-existing files, overlapping output paths, and writes directly into the official artifact
-directories `reports/`, `reports/figures/`, and `local/`. Choose a new run directory for each
-reproduction and compare its results with the frozen outputs.
+For Study 2, use `python -m src.study2_development --output-dir local/study2/reproduction-01`.
+Use a fresh scratch directory for each development run. Both development CLIs reject writes
+that would overwrite the frozen official outputs.
 
-To reproduce the final figures and print the final tables from the saved local predictions,
-use `python -m src.phase3_final_reporting --figure-dir "$run/final-figures"`. This reads the
-saved results without invoking the evaluator.
+For final results, use the saved reports and notebooks linked above.
 
 ## Roadmap
 
