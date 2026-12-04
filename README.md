@@ -7,15 +7,26 @@ A reproducible Data Science portfolio project using Seattle Building Permits dat
 - Regression: estimate calendar days to issuance, conditional on valid issuance within 18 calendar months of application.
 - Time-series forecasting: predict next week's Building permit application volume, regardless of issuance outcome.
 
-## Current status: Phase 2 implemented, ready for technical review
+## Phase 3 Step B awaits final technical review
 
-Phase 0 and Phase 1 are approved and merged. Phase 2 implements the locked Feature Set A,
-the optional retrospective Feature Set B registry, historical workload features, and strict
-calendar-month temporal splits. See the [Phase 2 report](reports/phase2_feature_report.md) and
-[aggregate summary](reports/phase2_feature_summary.json).
+Phase 0 through Phase 2 are approved and merged. Phase 3 compares the four locked regression
+families on the three approved temporal development folds. Independent review approved the global
+Historical Median, which had 86.788 days mean development MAE. The best ML candidate was log-scale
+Random Forest at 90.299 days.
+
+The project owner authorized one protected evaluation on 2026-12-04. The fitted median was
+49 calendar days. Final MAE was 69.867 days, RMSE was 103.320 days, and R² was −0.120 across
+2,071 of 2,305 applications (89.85% label coverage). The constant provides a planning reference
+for the conditional cohort and has limited value for individual estimates.
+See the [Phase 3 report](reports/phase3_regression_report.md),
+[final metrics](reports/phase3_final_test_metrics.json),
+[development metrics](reports/phase3_development_metrics.json), and
+[frozen selection](reports/phase3_model_selection.json).
 
 Dataset feasibility remains **CONDITIONAL GO**. Regression training eligibility is strictly
-`AppliedDate + 18 calendar months < T`. Phase 3 and model training are not authorized.
+`AppliedDate + 18 calendar months < T`. The frozen selection and configuration SHA-256 hashes
+identify the exact bytes covered by the authorization. Version-control evidence cannot
+independently establish that the configuration predates every development evaluation.
 
 ## Local setup
 
@@ -39,6 +50,9 @@ python -m src.phase1_cleaning
 jupyter execute notebooks/phase1_cleaning_eda.ipynb --inplace --timeout=180
 python -m src.phase2_features
 python -m src.temporal_splits
+python -m ipykernel install --sys-prefix --name permit-processing-312
+$env:PYTHONUTF8 = "1"
+jupyter execute notebooks/phase3_regression.ipynb --inplace --timeout=180 --kernel_name=permit-processing-312
 python -m ruff check .
 python -m ruff format --check .
 python -m pytest -q
@@ -58,6 +72,38 @@ metadata, and temporal split assignments. The standalone split command reproduce
 file from the local metadata. `configs/features.yaml` is the explicit predictor registry;
 `configs/temporal_splits.yaml` preserves the locked regression folds and the Phase 4 forecasting
 dates without implementing forecasting.
+
+The development job verified the raw and Phase 2 fingerprints, row alignment, predictor allowlist,
+and split counts before training. Preserve its frozen outputs for review. The guarded
+`src.phase3_final_evaluation` entry point validated the local authorization and frozen inputs.
+The authorization, attempt receipt, and row-level predictions are Git-ignored under `local/`.
+The saved metrics and local records are consistent with one completed evaluation. The local
+authorization and receipt are editable files and do not constitute an immutable external audit
+log. The notebook displays the aggregate results and figures without loading local rows or
+fitting a model.
+
+### Reproduce Phase 3 in a separate directory
+
+From the project root in PowerShell, with the Python 3.12 environment active, choose a fresh
+run directory and pass all four output options:
+
+```powershell
+$run = "local/phase3-reproductions/run-01"
+python -m src.phase3_regression `
+  --metrics-output "$run/development_metrics.json" `
+  --selection-output "$run/model_selection.json" `
+  --report-output "$run/regression_report.md" `
+  --figure-dir "$run/figures"
+```
+
+The development CLI checks all destinations before loading data or fitting models. It rejects
+existing files, overlapping output paths, and writes directly into the official artifact
+directories `reports/`, `reports/figures/`, and `local/`. Choose a new run directory for each
+reproduction and compare its results with the frozen outputs.
+
+To reproduce the final figures and print the final tables from the saved local predictions,
+use `python -m src.phase3_final_reporting --figure-dir "$run/final-figures"`. This reads the
+saved results without invoking the evaluator.
 
 ## Roadmap
 

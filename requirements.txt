@@ -1,7 +1,9 @@
-# Phase 2 dependencies pinned for Python 3.12.
+# Phase 3 development dependencies pinned for Python 3.12.
 numpy==2.2.6
 pandas==2.2.3
 matplotlib==3.10.6
+scikit-learn==1.6.1
+xgboost==2.1.4
 nbclient==0.10.2
 nbformat==5.10.4
 ipykernel==6.30.1
