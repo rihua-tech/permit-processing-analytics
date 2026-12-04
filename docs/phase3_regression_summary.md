@@ -4,6 +4,27 @@ Phase 3 addresses calendar days from acceptance to issuance for Seattle Building
 applications with valid issuance within 18 calendar months. The studies use the same strict
 training maturity rule. They differ in predictors, selection folds, and holdout dates.
 
+## Direct business answer
+
+Study 2 provides a rough retrospective estimate for building permits with valid issuance within
+18 calendar months. For 2,458 evaluable permits in the 2024 H2 holdout, predictions averaged
+**78.4 calendar days**, about **17% lower** than the actual mean of **94.5 days**. Predicted and
+actual medians were **49.3** and **60.0 days**, respectively. Mean absolute error was **56.6 days**,
+and 46.5% of predictions came within 30 days of actual duration.
+
+Long-duration cases drove an average underprediction of about 25 days for Addition/Alteration.
+Estimates were above actual duration for 68% of New permits and 80% of Temporary permits. For
+New permits, individual errors can be substantial in either direction. Absolute-error training
+favors a conditional median over a conditional mean and does not guarantee unbiased predictions.
+Use observed duration distributions for aggregate planning. Sums of median-oriented predictions
+can misstate total elapsed time, and staffing decisions require separate data on labor and capacity.
+
+Of the 2,777 applications, 319 (11.49%) had no valid issuance within 18 calendar months. This
+includes about 21% of New and 36% of Temporary applications. Excluded cases may include later
+issuances. The Change of Use Only and Temporary findings are based on small samples of 9 and 30
+evaluable permits, respectively. The full report includes the observed distributions and coverage.
+[Business-insights report](../reports/study2/business_insights.md) · [Aggregate summary](../reports/study2/business_summary.json)
+
 | Study | Development result | Protected evaluation |
 |---|---|---|
 | Study 1, approved primary Feature Set A study | Global Historical Median won the three-fold selection with 86.788 days mean MAE. | The one-time 2025 H1 test returned 69.867 days MAE, 103.320 days RMSE, and −0.120 R² for a 49-day constant. Coverage was 2,071 of 2,305 applications (89.85%). |
@@ -40,6 +61,7 @@ descriptive exposure, and uncertain historical field availability limit operatio
 - The separate 2024 H2 authorization covered one evaluation and post-selection permutation
   diagnostic scoring. See the [Study 2 final report](../reports/study2/final_report.md),
   [holdout metrics](../reports/study2/holdout_metrics.json), and
-  [executed holdout notebook](../notebooks/study2_final_evaluation.ipynb).
+  [executed holdout notebook](../notebooks/study2_final_evaluation.ipynb). The notebook displays
+  the business figure and links to the companion report and aggregate summary.
 - Phase 3 passed independent final review and received Project Owner approval. The authorized
   Study 1 2025 H1 and Study 2 2024 H2 evaluations are consumed. Phase 4 remains unauthorized.

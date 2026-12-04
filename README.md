@@ -7,6 +7,31 @@ A reproducible Data Science portfolio project using Seattle Building Permits dat
 - Regression: estimate calendar days to issuance, conditional on valid issuance within 18 calendar months of application.
 - Time-series forecasting: predict next week's Building permit application volume, regardless of issuance outcome.
 
+## Direct answer: how long will a building permit take?
+
+The saved Study 2 model provides a rough retrospective estimate. Across 2,458 evaluable permits,
+predictions averaged **78.4 calendar days**, about **17% lower** than the historical mean of
+**94.5 days**. The predicted median was **49.3 days** and the observed median was **60.0 days**.
+Mean absolute error was **56.6 days**, and 46.5% of predictions came within 30 days of actual duration.
+
+Long-duration cases drove an average underprediction of about **25 days** for Addition/Alteration.
+Predictions ran high for **68% of New** and **80% of Temporary** permits, and New permit errors
+can be substantial in either direction. Absolute-error training favors a conditional median and
+does not guarantee unbiased predictions. Use historical actual duration distributions for aggregate
+planning. Summing median-oriented estimates can misstate total elapsed time, and staffing decisions
+need separate data on labor hours and available capacity.
+
+The estimates apply to valid issuance within 18 calendar months. In the 2024 H2 holdout,
+**319 of 2,777 applications (11.49%)** had no qualifying issuance, including about **21% of New**
+and **36% of Temporary** applications. Some excluded applications may have issued later. Change
+of Use Only (9 evaluable permits) and Temporary (30) provide limited evidence. Historical
+intake-time values remain unverified.
+
+- [Business-insights report](reports/study2/business_insights.md)
+- [Reproducible aggregate summary](reports/study2/business_summary.json)
+- [Actual-versus-predicted figure](reports/study2/business_actual_vs_predicted_by_permit_type.png)
+- [Study 2 final evaluation notebook](notebooks/study2_final_evaluation.ipynb)
+
 ## Phase 3 regression complete
 
 Both studies passed independent technical review and received Project Owner approval.
@@ -78,6 +103,13 @@ dates without implementing forecasting.
 The Phase 3 notebooks display saved aggregates and figures. Row-level predictions,
 authorizations, and attempt receipts are Git-ignored under `local/`. These editable local records
 support the record of one authorized evaluation per study. Both protected windows are consumed.
+The Study 2 business-insights command reads those saved predictions, verifies their fingerprint,
+and creates aggregate business outputs plus a Git-ignored private examples table without fitting
+or scoring a model:
+
+```powershell
+python -m src.study2_business_insights
+```
 
 ### Reproduce Phase 3 development in scratch directories
 
