@@ -1,0 +1,109 @@
+version: 1
+phase: phase4_forecasting_development
+development_authorization: "Issue #5; Project Owner authorization received 2026-12-04"
+protected_final_test: "Not authorized; implementation and synthetic tests only"
+random_seed: 20261204
+
+data:
+  source: data/interim/phase1_cleaned_events.csv
+  population: "All valid Building applications by AppliedDate, regardless of issuance"
+  series_history_week_ends: [2019-01-13, 2024-12-29]
+  initial_training_week_ends: [2020-01-12, 2023-12-31]
+  rolling_development_week_ends: [2024-01-07, 2024-12-29]
+  protected_final_test_week_ends: [2025-01-05, 2025-12-28]
+  week_definition: "Complete Monday-Sunday weeks assigned by Sunday ending date"
+  exclude_week_ends_in_year: 2026
+
+features:
+  A:
+    description: Historical volume
+    columns:
+      - lag_1
+      - lag_2
+      - lag_4
+      - lag_52
+      - rolling_mean_4
+      - rolling_mean_8
+      - rolling_mean_13
+  B:
+    description: Known calendar features of the target week
+    columns:
+      - week_end_month
+      - week_end_quarter
+      - iso_week
+  A+B:
+    description: Historical volume and known calendar features
+    columns:
+      - lag_1
+      - lag_2
+      - lag_4
+      - lag_52
+      - rolling_mean_4
+      - rolling_mean_8
+      - rolling_mean_13
+      - week_end_month
+      - week_end_quarter
+      - iso_week
+  leakage_rule: "Every lag and rolling mean uses only weeks before the target week"
+
+models:
+  baselines:
+    - id: naive
+      description: Previous complete week
+      simplicity_rank: 0
+    - id: seasonal_naive
+      description: Fixed lag of 52 complete weeks
+      simplicity_rank: 1
+  xgboost_configurations:
+    - id: conservative
+      simplicity_rank: 0
+      parameters:
+        objective: reg:squarederror
+        n_estimators: 120
+        max_depth: 2
+        learning_rate: 0.05
+        min_child_weight: 5
+        subsample: 0.9
+        colsample_bytree: 0.9
+        reg_lambda: 1.0
+        n_jobs: 1
+        tree_method: hist
+    - id: moderate
+      simplicity_rank: 1
+      parameters:
+        objective: reg:squarederror
+        n_estimators: 180
+        max_depth: 3
+        learning_rate: 0.04
+        min_child_weight: 3
+        subsample: 0.9
+        colsample_bytree: 0.9
+        reg_lambda: 1.0
+        n_jobs: 1
+        tree_method: hist
+
+evaluation:
+  refit_policy: "Weekly expanding-window refit"
+  primary_metric: mae
+  secondary_metrics: [wape, bias_actual_minus_predicted]
+  prediction_postprocessing:
+    negative_predictions: clip_to_zero
+    rounding_for_metrics: none
+  peak_week_definition:
+    source: initial_training_only
+    quantile: 0.90
+    method: higher
+    comparison: actual_count_greater_than_or_equal_to_threshold
+  selection_rule: lowest_development_mae
+  exact_tie_rule: simpler_model
+
+frozen_final_evaluation:
+  status: frozen
+  selected_candidate_id: xgboost_A__conservative
+  selected_feature_set: A
+  selected_xgboost_configuration: conservative
+  peak_threshold_applications: 138
+  development_mae: 16.842692595261795
+  development_wape: 0.1602598380518963
+  development_bias_actual_minus_predicted: 1.476496623112605
+  frozen_after_development_only: true

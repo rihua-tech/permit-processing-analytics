@@ -1,0 +1,60 @@
+{
+  "approved_input_fingerprints": {
+    "cleaned_events_sha256": "5bc3e0e018b788e36796e93d5a614811872432cdc6509414d5aaa10f89e9ba3e",
+    "phase1_summary_sha256": "ff5bf78699c424667ba5a0ab43c511b8a35965c290ab0ad336d7d8055f20a980",
+    "raw_csv_bytes": 103784673,
+    "raw_csv_sha256": "5e792e68aca5440662bac3678334a3a2be782f02618a1cd1dc9602d42e0cfae4"
+  },
+  "configuration_sha256": "4c407b916ad285933efb8843e3357c30885e95f1729c8686f2f2d76bf7dc8842",
+  "peak_week_definition": {
+    "comparison": "actual_count_greater_than_or_equal_to_threshold",
+    "method": "higher",
+    "quantile": 0.9,
+    "source": "initial_training_only",
+    "threshold_applications": 138
+  },
+  "protected_final_test_status": "not authorized and not executed",
+  "selected": {
+    "candidate": {
+      "candidate_id": "xgboost_A__conservative",
+      "candidate_order": 2,
+      "configuration_id": "conservative",
+      "family": "xgboost",
+      "feature_set": "A",
+      "parameters": {
+        "colsample_bytree": 0.9,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 5,
+        "n_estimators": 120,
+        "n_jobs": 1,
+        "objective": "reg:squarederror",
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "tree_method": "hist"
+      },
+      "simplicity_rank": 20
+    },
+    "improvement_percent": {
+      "versus_naive": 15.948175148405635,
+      "versus_seasonal_naive": 3.1172549830073666
+    },
+    "metrics": {
+      "actual_total": 5465.0,
+      "bias_actual_minus_predicted": 1.476496623112605,
+      "largest_peak_shortfall": 57.598297119140625,
+      "mae": 16.842692595261795,
+      "peak_bias_actual_minus_predicted": 46.83938217163086,
+      "peak_mae": 46.83938217163086,
+      "peak_underprediction_rate": 1.0,
+      "peak_weeks": 2,
+      "predicted_total": 5388.2221755981445,
+      "wape": 0.1602598380518963,
+      "weeks": 52
+    }
+  },
+  "selected_candidate_id": "xgboost_A__conservative",
+  "selection_rule": "lowest_development_mae",
+  "split_configuration_sha256": "eb28bd423bd7191cc27f891415fb60b7859b0f212eee2c0109d74f12c9764bc5",
+  "status": "frozen after authorized 2024 development selection"
+}

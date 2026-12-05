@@ -12,6 +12,9 @@
 /src/phase3_regression.py text eol=lf
 /src/study2_*.py text eol=lf
 /tests/test_study2.py text eol=lf
+/configs/forecasting.yaml text eol=lf
+/reports/phase4/development_metrics.json text eol=lf
+/reports/phase4/model_selection.json text eol=lf
 
 # Legacy Windows bytes already bound into the approved inputs and source manifests.
 # Git stores LF blobs and materializes these specific paths as CRLF on checkout.

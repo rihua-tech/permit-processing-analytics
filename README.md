@@ -55,6 +55,35 @@ folds only, and the studies used different protected windows. Dataset feasibilit
 - Study 2 [development report](reports/study2/development_report.md), [development notebook](notebooks/study2_permit_attributes.ipynb), [holdout report](reports/study2/final_report.md), and [holdout notebook](notebooks/study2_final_evaluation.ipynb)
 - Development reproduction for [Study 1](#reproduce-phase-3-development-in-scratch-directories) and [Study 2](docs/study2_development_workflow.md)
 
+## Phase 4 forecasting development complete
+
+The authorized 2024 rolling development backtest selected the conservative XGBoost model with
+historical-volume Feature Set A. Across 52 next-week forecasts, it achieved **16.84 applications
+MAE** and **16.03% WAPE**, improving MAE by **15.95%** over the previous-week Naive baseline and
+**3.12%** over Seasonal Naive. That modest seasonal-baseline gain does not establish a robust
+forecasting advantage. Mean bias (actual minus predicted) was **+1.48 applications**.
+
+The initial 2020-2023 training period averaged **111.6** Building applications per complete week
+with a median of **112**. Median absolute error was **13.4 applications**, P90 was **31.2**, and
+**15 of 52 weeks** had absolute percentage error above 20%. Only **two** development weeks met
+the training-only peak threshold of **138 applications**. XGBoost underpredicted both, with peak
+MAE **46.84** versus **30.5** for Naive. Overprediction also matters in low-volume weeks. For
+Thanksgiving week ending **2024-12-01**, the historical forecast was **121.0** applications
+versus **44** actual.
+
+Previously published counts included **2,305 Building applications** from 2025-01-01 through
+2025-06-01 and **31,052** from 2020-01-01 through 2025-06-01, inclusive. The Phase 0 audit also
+reported **1,091 complete weeks** through 2026-11-29, averaging **120.02 Building applications**
+and **132.31 applications across all permit types**, with zero empty weeks in both series.
+These aggregates cover part or all of the protected period and were excluded from the development
+model-selection procedure. The protected 2025 backtest still requires separate Project Owner
+authorization. [Phase 0 audit](audit/phase0_audit.md)
+
+- [Development report](reports/phase4/development_report.md)
+- [Model comparison](reports/phase4/model_comparison.md)
+- [Actual-versus-predicted figure](reports/phase4/actual_vs_predicted.png)
+- [Reporting notebook](notebooks/phase4_forecasting.ipynb)
+
 ## Local setup
 
 Recommended Python version: 3.12. From the project root (Windows PowerShell):
@@ -130,6 +159,25 @@ Use a fresh scratch directory for each development run. Both development CLIs re
 that would overwrite the frozen official outputs.
 
 For final results, use the saved reports and notebooks linked above.
+
+### Reproduce Phase 4 development
+
+Use a fresh scratch directory because the official outputs are frozen against overwrite:
+
+```powershell
+$run = "local/phase4-reproductions/run-01"
+python -m src.phase4_forecasting `
+  --metrics-output "$run/development_metrics.json" `
+  --selection-output "$run/model_selection.json" `
+  --comparison-output "$run/model_comparison.md" `
+  --report-output "$run/development_report.md" `
+  --figure-output "$run/actual_vs_predicted.png" `
+  --predictions-output "$run/development_predictions.csv"
+```
+
+The reporting notebook reads the saved development metrics and the fingerprint-verified
+`local/phase4/development_predictions.csv`. The final evaluator's authorization gate and
+rolling implementation are covered with synthetic tests.
 
 ## Roadmap
 

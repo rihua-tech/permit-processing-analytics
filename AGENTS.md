@@ -4,7 +4,7 @@
 - Follow the approved `reference/Permit_Processing_Project_Guide_v1.2.docx` (local-only), subject to the explicit strict eligibility correction below. If the guide is unavailable, request it; do not infer missing requirements.
 - Phase 0 through Phase 2 are approved and merged. Phase 3, including Studies 1 and 2, has passed independent technical review and is Project Owner-approved. Study 1 is frozen at `756571eb7163750684786aa7356c00aeda45842c`. Preserve both studies' implementations, official results, and fingerprints.
 - The Project Owner-approved `docs/study2_amendment.md` and its frozen configuration, `configs/study2_permit_attributes.yaml`, supplement Guide v1.2 and the locked Analysis Plan for Study 2 only. The original optional Feature Set B experiment remains unauthorized.
-- The Study 1 2025 H1 test and Study 2 2024 H2 holdout are both consumed under their separate one-time authorizations. Keep both windows and their results out of further model selection, tuning, or evaluation. Phase 4 remains unauthorized until the Project Owner explicitly instructs otherwise.
+- The Study 1 2025 H1 test and Study 2 2024 H2 holdout are both consumed under their separate one-time authorizations. Keep both windows and their results out of further model selection, tuning, or evaluation. Phase 4 development and model selection are Project Owner-authorized under Issue #5; the protected 2025 forecasting backtest still requires separate explicit authorization.
 - Both regression and weekly time-series forecasting are required in their designated phases. Do not expand the approved scope.
 - Keep the project professional, simple, explainable and reproducible. Do not add unapproved algorithms, infrastructure or dependencies.
 - Stop at each phase gate and obtain explicit reviewer approval before proceeding.
@@ -31,4 +31,4 @@
 - Work on the current phase branch. Keep diffs focused.
 - Do not commit, push, merge, close issues or release without explicit user authorization.
 - Preserve the frozen specifications, aggregate final metrics, and local attempt receipts. Use saved outputs for reporting. Evaluation retries require separate review and explicit fresh Project Owner authorization.
-- Do not self-approve Phase 3 or start Phase 4.
+- Do not execute the protected Phase 4 final backtest, self-approve Phase 4, or start Phase 5.
