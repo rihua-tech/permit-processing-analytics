@@ -2,12 +2,32 @@
 
 **retrospective, field-availability assumption**
 
-Use the pinned Python 3.12 environment and the approved local snapshot and Phase 2 artifacts.
-The CLI reads these inputs at their standard paths and checks the exact approved fingerprints.
-If the three Phase 2 CSVs are missing, use the [scratch preparation commands](reproduction.md#prepare-scratch-inputs).
-Place copies of the generated Phase 2 CSVs in `data/processed/` in a separate local checkout with
-the approved snapshot and the committed Phase 2 summary. The existing local artifacts can stay in
-place.
+Study 2 development reproduction requires **Python 3.12.10** exactly, as recorded in the
+[frozen Study 1 development metrics](../reports/phase3_development_metrics.json). Activate the
+environment with the pinned dependencies and run this preflight from the repository root:
+
+```powershell
+python --version
+```
+
+The expected output is `Python 3.12.10`. Another Python patch version can fail the frozen
+dependency-version check even when the package pins match. See the
+[environment setup](reproduction.md#prepare-scratch-inputs) if the version differs.
+
+The CLI checks the exact approved fingerprints for the local snapshot and Phase 2 artifacts.
+If the Phase 2 CSVs are missing, run the [scratch preparation commands](reproduction.md#prepare-scratch-inputs)
+in a separate local checkout with the approved snapshot. Copy the three CSVs from that checkout's
+scratch output directory into its Git-ignored `data/processed/` directory.
+
+| Scratch source | Destination in the isolated checkout |
+|---|---|
+| `$run/processed/phase2_feature_set_a.csv` | `data/processed/phase2_feature_set_a.csv` |
+| `$run/processed/phase2_feature_metadata.csv` | `data/processed/phase2_feature_metadata.csv` |
+| `$run/processed/phase2_temporal_split_assignments.csv` | `data/processed/phase2_temporal_split_assignments.csv` |
+
+Leave the committed `reports/phase2_feature_summary.json` and all frozen official artifacts
+unchanged. Keep the scratch summary under `$run` and leave existing canonical local files in place.
+
 The development CLI verifies the frozen methodology and Study 1 fingerprints, then reads outcomes
 only for the two approved development folds. It validates both assignments against Study 1
 before fitting and checks the required 2022 H1 Set A Ridge reproduction before using frozen
@@ -16,7 +36,7 @@ matched scores.
 From the repository root in PowerShell:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.study2_development --output-dir local/study2/reproduction
+python -m src.study2_development --output-dir local/study2/reproduction
 ```
 
 Choose an unused output directory and compare its metrics and specification with the saved

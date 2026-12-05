@@ -25,18 +25,40 @@ For new development reproduction, use the scratch commands below.
 
 ## Before running anything
 
-- Use Python 3.12 and the [pinned dependencies](../requirements.txt).
+- Use the [pinned dependencies](../requirements.txt). Study 2 development reproduction requires Python 3.12.10 exactly, as recorded in the [frozen Study 1 development metrics](../reports/phase3_development_metrics.json).
 - Use the exact approved, read-only snapshot at `data/raw/Building_Permits_20261202.csv`. A fresh download can differ in size, schema, or SHA-256. The audit and cleaning check the snapshot fingerprint, schema, date parsing, and unique permit numbers. Preparation reconciles against the approved summaries. [Snapshot details](../data/README.md)
 - Use fresh Git-ignored scratch paths under `local/` each time. Keep raw and processed data, private predictions, authorization records, attempt receipts, and local reference materials outside Git.
 - The Study 1 protected 2025 H1 test, Study 2 retrospective 2024 H2 holdout, and 2025 forecasting backtest each consumed a one-time authorization. Use the saved results. Any retry requires separate review and fresh, explicit Project Owner authorization. Preserve the frozen official reports, configurations, metrics, and local records.
 
 ## Prepare scratch inputs
 
-From the repository root in PowerShell, use the following setup for a new environment. If the pinned environment is already installed, activate it and start at `$run`. Replace the sample run name with a fresh directory.
+From the repository root in PowerShell, set `$python31210` to the full path of your installed
+Python 3.12.10 executable. Check that executable before creating a new virtual environment.
 
 ```powershell
-py -3.12 -m venv .venv
+$python31210 = "C:\path\to\Python312\python.exe"
+if ((& $python31210 --version) -ne "Python 3.12.10") {
+  throw "Select the Python 3.12.10 executable by its full path."
+}
+& $python31210 -m venv .venv
+if ($LASTEXITCODE -ne 0) { throw "Virtual environment creation failed." }
+```
+
+Activate the new or existing virtual environment and check its interpreter.
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+python --version
+```
+
+The expected output is `Python 3.12.10`. Another Python patch version can fail the frozen
+dependency-version check for Study 2 even when the package pins match. If the version differs,
+use a virtual environment created with Python 3.12.10 before proceeding.
+
+Install the pinned packages if needed. If they are already installed, start at `$run`. Replace
+the sample run name with a fresh directory.
+
+```powershell
 python -m pip install -r requirements.txt
 
 $run = "local/reproductions/run-01"
@@ -80,7 +102,13 @@ Study 2 reads the approved Phase 2 inputs at their standard paths and checks the
 
 ## Regenerate presentation outputs from saved artifacts
 
-The Study 2 business-summary command uses saved predictions and approved local inputs without fitting a model. Use fresh aggregate and private-example paths. The examples destination must be under `local/study2/`.
+**Owner-local only.** Study 2 business-summary regeneration requires the approved Git-ignored
+snapshot and Phase 2 inputs at their standard paths, plus the saved holdout predictions,
+authorization record, and attempt receipt under `local/study2/`. The command uses saved
+results without fitting a model. External readers can inspect the
+[committed aggregate report and figures](../reports/study2/business_insights.md) directly.
+
+Use fresh aggregate and private-example paths. The examples destination must be under `local/study2/`.
 
 ```powershell
 python -m src.study2_business_insights `
