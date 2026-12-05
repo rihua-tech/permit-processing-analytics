@@ -20,6 +20,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+/.matplotlib-cache/
+/tmp/pdfs/
 .ipynb_checkpoints/
 .coverage
 htmlcov/

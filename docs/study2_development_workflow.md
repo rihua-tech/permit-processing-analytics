@@ -2,7 +2,32 @@
 
 **retrospective, field-availability assumption**
 
-Use the pinned Python 3.12 environment and the approved local snapshot and Phase 2 artifacts.
+Study 2 development reproduction requires **Python 3.12.10** exactly, as recorded in the
+[frozen Study 1 development metrics](../reports/phase3_development_metrics.json). Activate the
+environment with the pinned dependencies and run this preflight from the repository root:
+
+```powershell
+python --version
+```
+
+The expected output is `Python 3.12.10`. Another Python patch version can fail the frozen
+dependency-version check even when the package pins match. See the
+[environment setup](reproduction.md#prepare-scratch-inputs) if the version differs.
+
+The CLI checks the exact approved fingerprints for the local snapshot and Phase 2 artifacts.
+If the Phase 2 CSVs are missing, run the [scratch preparation commands](reproduction.md#prepare-scratch-inputs)
+in a separate local checkout with the approved snapshot. Copy the three CSVs from that checkout's
+scratch output directory into its Git-ignored `data/processed/` directory.
+
+| Scratch source | Destination in the isolated checkout |
+|---|---|
+| `$run/processed/phase2_feature_set_a.csv` | `data/processed/phase2_feature_set_a.csv` |
+| `$run/processed/phase2_feature_metadata.csv` | `data/processed/phase2_feature_metadata.csv` |
+| `$run/processed/phase2_temporal_split_assignments.csv` | `data/processed/phase2_temporal_split_assignments.csv` |
+
+Leave the committed `reports/phase2_feature_summary.json` and all frozen official artifacts
+unchanged. Keep the scratch summary under `$run` and leave existing canonical local files in place.
+
 The development CLI verifies the frozen methodology and Study 1 fingerprints, then reads outcomes
 only for the two approved development folds. It validates both assignments against Study 1
 before fitting and checks the required 2022 H1 Set A Ridge reproduction before using frozen
@@ -11,44 +36,18 @@ matched scores.
 From the repository root in PowerShell:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.study2_development --output-dir local/study2/reproduction
+python -m src.study2_development --output-dir local/study2/reproduction
 ```
 
-Choose an unused directory for each reproduction. The default directory is `reports/study2/`.
-Existing outputs are protected from overwrites. Compare the saved metrics and specification
-with the official development artifacts. Neither command loads holdout outcomes.
-
-The executed notebook renders the saved tables and figures without fitting models. To refresh
-its presentation using the project's Python 3.12 kernel:
-
-```powershell
-.\.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name permit-processing-312
-$env:PYTHONUTF8 = "1"
-.\.venv\Scripts\jupyter-execute.exe notebooks/study2_permit_attributes.ipynb --inplace --timeout=180 --kernel_name=permit-processing-312
-```
+Choose an unused output directory and compare its metrics and specification with the saved
+development artifacts. The development CLI loads only development outcomes. Start with the
+[consolidated processing-time notebook](../notebooks/01_permit_processing_time.ipynb). The
+[original development notebook](https://github.com/rihua-tech/permit-processing-analytics/blob/0739d07416af7de62c2013463bc75c7174fe37b6/notebooks/study2_permit_attributes.ipynb) remains available
+as the detailed research record.
 
 ## Protected evaluator
 
-The 2024 H2 holdout is unauthorized. Tests exercise the one-time evaluator with synthetic
-fixtures. Independent development review and separate Project Owner authorization are required
-before using it with the protected cohort.
-
-The future, Git-ignored `local/study2/holdout_authorization.json` must include `authorized=true`,
-`owner`, an ISO `approval_date`, `independent_development_review`, and
-`one_time_scope="study2_2024_h2_one_time"`. A selected ML model requires
-`permutation_diagnostic_scoring=true` in that record.
-
-The `fingerprints` mapping binds `approved_amendment`, `candidate_configuration`,
-`split_definition`, `selection_specification`, `input_artifacts`, `evaluator_entry_point`,
-and `evaluator_project_helper_modules` to exact SHA-256 values. Use the approved selection
-file's SHA-256 for `selection_specification`. It records the remaining hashes and dependency
-versions. The split digest is the SHA-256 of the configuration's `temporal` mapping serialized
-as UTF-8 JSON with sorted keys and compact separators. Input artifact hashes are keyed by
-the SHA-256 fields in the saved input manifest. The evaluator entry point and every project
-helper have separate source fingerprints.
-
-After authorization and fingerprint checks, the evaluator must reserve the local attempt receipt
-before loading any protected outcomes. A prior receipt or output blocks retry. It fits and
-scores the selected model and two prespecified baselines once per distinct specification.
-An explicitly authorized ML importance analysis uses the fixed model, 10 repeats per original
-predictor, and aggregate MAE increases only. Predictions and the receipt remain local.
+The one-time 2024 H2 authorization is consumed. Use the saved results for inspection.
+The local authorization, predictions, and attempt receipt are Git-ignored. The test suite
+exercises the evaluator with synthetic fixtures.
+[Study 2 final report and evaluation provenance](../reports/study2/final_report.md)

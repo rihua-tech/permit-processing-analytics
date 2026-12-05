@@ -114,7 +114,7 @@ much each contributed to the overall shift or establish its cause.
 ## Reproducibility and limitations
 
 The cleaning script generates [the cleaning summary](phase1_cleaning_summary.json). The
-[executed notebook](../notebooks/phase1_cleaning_eda.ipynb) regenerates all figures and the
+[executed notebook](https://github.com/rihua-tech/permit-processing-analytics/blob/0739d07416af7de62c2013463bc75c7174fe37b6/notebooks/phase1_cleaning_eda.ipynb) regenerates all figures and the
 [EDA summary](phase1_eda_summary.json) and embeds all six figures alongside their aggregate
 tables. The cleaned event CSV is Git-ignored under `data/interim/`. Tests use synthetic fixtures.
 

@@ -1,219 +1,88 @@
-# Permit Processing Time Prediction & Workload Forecasting
+# Seattle Building Permit Analytics
 
-A reproducible Data Science portfolio project using Seattle Building Permits data to support operational planning.
+How long should applicants plan for a building permit, and how many new applications should the intake team expect next week? This project uses Seattle permit records to answer both questions with historical baselines and XGBoost.
 
-## Business questions
+[**Download the one-page Business Decision Brief (PDF)**](reports/decision_brief.pdf) · [Markdown brief](reports/decision_brief.md)
 
-- Regression: estimate calendar days to issuance, conditional on valid issuance within 18 calendar months of application.
-- Time-series forecasting: predict next week's Building permit application volume, regardless of issuance outcome.
+## Business Questions & Answers
 
-## Direct answer: how long will a building permit take?
+### Q1. How long will a building permit take to be issued?
 
-The saved Study 2 model provides a rough retrospective estimate. Across 2,458 evaluable permits,
-predictions averaged **78.4 calendar days**, about **17% lower** than the historical mean of
-**94.5 days**. The predicted median was **49.3 days** and the observed median was **60.0 days**.
-Mean absolute error was **56.6 days**, and 46.5% of predictions came within 30 days of actual duration.
+**60.0 days was the actual median, and 49.3 days was the median of model predictions.** These summarize the 2024 H2 holdout among Building permits issued within 18 calendar months. XGBoost achieved **14.0% lower mean absolute error (MAE)** than Permit-Type Median, and **46.5%** of its predictions were within 30 days of the actual duration.
 
-Long-duration cases drove an average underprediction of about **25 days** for Addition/Alteration.
-Predictions ran high for **68% of New** and **80% of Temporary** permits, and New permit errors
-can be substantial in either direction. Absolute-error training favors a conditional median and
-does not guarantee unbiased predictions. Use historical actual duration distributions for aggregate
-planning. Summing median-oriented estimates can misstate total elapsed time, and staffing decisions
-need separate data on labor hours and available capacity.
+| Permit type | Evaluable permits | Middle 50% (days) | Actual median (days) | Model MAE (days) |
+|---|---:|---:|---:|---:|
+| Addition/Alteration | 1,868 | 2.0–101.2 | 40.0 | 52.9 |
+| New | 473 | 134.0–249.0 | 190.0 | 75.8 |
+| Tenant Improvement | 78 | 19.5–53.0 | 34.0 | 25.4 |
 
-The estimates apply to valid issuance within 18 calendar months. In the 2024 H2 holdout,
-**319 of 2,777 applications (11.49%)** had no qualifying issuance, including about **21% of New**
-and **36% of Temporary** applications. Some excluded applications may have issued later. Change
-of Use Only (9 evaluable permits) and Temporary (30) provide limited evidence. Historical
-intake-time values remain unverified.
+The middle 50% represents the historical interquartile range of observed processing times among evaluable permits, not a model prediction interval.
 
-- [Business-insights report](reports/study2/business_insights.md)
-- [Reproducible aggregate summary](reports/study2/business_summary.json)
-- [Actual-versus-predicted figure](reports/study2/business_actual_vs_predicted_by_permit_type.png)
-- [Study 2 final evaluation notebook](notebooks/study2_final_evaluation.ipynb)
+### Q2. How many new building permit applications will be received next week?
 
-## Phase 3 regression complete
+**97.6 applications forecast, 94 received** in the December 22–28, 2025 historical backtest week. The 2020–2023 weekly median was **112 applications**. Across 52 weeks of historical backtesting in 2025, the model missed by **13.2 applications per week** on average and achieved **25.7% lower MAE** than Seasonal Naive. A live forecast would require current intake data and separate validation.
 
-Both studies passed independent technical review and received Project Owner approval.
-Each used strict training eligibility, `AppliedDate + 18 calendar months < T`, and a separate,
-one-time protected evaluation. The target is conditional on valid issuance within 18 months.
+## Model Performance
 
-| Study | Selected model and development MAE | Protected evaluation MAE | Label coverage |
-|---|---|---|---|
-| Study 1 | Global Historical Median, 86.788 days across three folds | 69.867 days on the 2025 H1 test, using a 49-day prediction | 2,071 of 2,305 (89.85%) |
-| Study 2 | Attribute-enhanced XGBoost with absolute error, 65.304 days across two folds | 56.599 days on the retrospective 2024 H2 holdout | 2,458 of 2,777 (88.51%) |
+MAE is the average absolute miss. WAPE expresses total absolute error as a percentage of actual volume.
 
-On the Study 2 holdout, the selected model reduced MAE by **29.02%** against the Global
-Historical Median (79.740 days) and **14.00%** against the Permit-Type Historical Median
-(65.811 days). Study 2 is subject to the **retrospective, field-availability assumption**.
-Historical intake-time values were unverified. Matched feature comparisons used development
-folds only, and the studies used different protected windows. Dataset feasibility remains
-**CONDITIONAL GO**.
+| Time to issuance · 2024 H2 holdout | MAE (days) |
+|---|---:|
+| Global Historical Median | 79.7 |
+| Permit-Type Median | 65.8 |
+| XGBoost | **56.6** |
 
-- [Phase 3 summary](docs/phase3_regression_summary.md)
-- Study 1 [report](reports/phase3_regression_report.md) and [notebook](notebooks/phase3_regression.ipynb)
-- Study 2 [development report](reports/study2/development_report.md), [development notebook](notebooks/study2_permit_attributes.ipynb), [holdout report](reports/study2/final_report.md), and [holdout notebook](notebooks/study2_final_evaluation.ipynb)
-- Development reproduction for [Study 1](#reproduce-phase-3-development-in-scratch-directories) and [Study 2](docs/study2_development_workflow.md)
+| Weekly intake · 2025 backtest | MAE (applications/week) | WAPE |
+|---|---:|---:|
+| Naive | 20.0 | 18.3% |
+| Seasonal Naive | 17.7 | 16.2% |
+| XGBoost | **13.2** | **12.1%** |
 
-## How many Building permit applications will arrive next week?
+Study 1 kept the Global Historical Median after calendar and workload models failed to beat it in development. Its protected 2025 H1 test yielded 69.9 days MAE and −0.120 R². Study 2’s improvement is measured against baselines scored on its own holdout. For forecasting, the gain over Seasonal Naive was 3.1% in 2024 development, smaller than in the final backtest.
 
-For December 22–28, 2025, the frozen model forecast **97.6** applications and **94** arrived.
-**About 112 applications** is a typical historical week (2020–2023 median, mean 111.6).
-Across the 52 weeks of the 2025 historical final backtest, XGBoost with Feature Set A achieved
-**13.17 MAE**, **12.06% WAPE**, and **+0.13 applications/week** bias (actual minus predicted).
-It reduced MAE by **34.20%** versus Naive in the final test. Against Seasonal Naive, the reduction
-was **3.12% in 2024 development** and **25.71% in the 2025 final test**. Future gains may differ.
+## Business Insights & Recommendations
 
-The median absolute miss was **11.3 applications** and the P90 was **24.1**. Absolute percentage
-error exceeded 20% in **11 of 52 weeks**. XGBoost underpredicted both weeks with at least 138
-applications, and both baselines had lower peak MAE. The largest overprediction was **47.9**
-applications in the week ending November 16 (121.9 forecast, 74 actual). These historical
-estimates can inform intake planning alongside holiday calendars and known workload changes.
+**Set broad applicant expectations using observed permit-type ranges.** These describe historical variation. Individual prediction intervals require separate analysis. Permit-Type Median had lower MAE for Temporary and Tenant Improvement. Change of Use Only (9) and Temporary (30) had too few evaluable permits for firm conclusions.
 
-- [Business report](reports/phase4/final_report.md)
-- [Final model comparison](reports/phase4/final_model_comparison.md) and [weekly actuals and predictions](reports/phase4/final_weekly_predictions.md)
-- [Actual-versus-predicted figure](reports/phase4/final_actual_vs_predicted.png)
-- [Final metrics](reports/phase4/final_evaluation_metrics.json) and [evaluation provenance](reports/phase4/final_evaluation_provenance.json)
-- [Executed final evaluation notebook](notebooks/phase4_final_evaluation.ipynb)
+![Actual and predicted median processing time by permit type](reports/study2/business_actual_vs_predicted_by_permit_type.png)
 
-## Phase 4 forecasting development
+**Use weekly forecasts to plan routine intake.** Check holidays and unusual demand before acting. Use case details for individual scheduling and capacity data for staffing. The backtest provides limited evidence about peaks.
 
-The authorized 2024 rolling development backtest selected the conservative XGBoost model with
-historical-volume Feature Set A. Across 52 next-week forecasts, it achieved **16.84 applications
-MAE** and **16.03% WAPE**, improving MAE by **15.95%** over the previous-week Naive baseline and
-**3.12%** over Seasonal Naive. That modest seasonal-baseline gain does not establish a robust
-forecasting advantage. Mean bias (actual minus predicted) was **+1.48 applications**.
+![Actual and predicted weekly Building applications in the 2025 backtest](reports/phase4/final_actual_vs_predicted.png)
 
-The initial 2020-2023 training period averaged **111.6** Building applications per complete week
-with a median of **112**. Median absolute error was **13.4 applications**, P90 was **31.2**, and
-**15 of 52 weeks** had absolute percentage error above 20%. Only **two** development weeks met
-the training-only peak threshold of **138 applications**. XGBoost underpredicted both, with peak
-MAE **46.84** versus **30.5** for Naive. Overprediction also matters in low-volume weeks. For
-Thanksgiving week ending **2024-12-01**, the historical forecast was **121.0** applications
-versus **44** actual.
+**Verify cost data before operational use.** Shuffling estimated project cost increased Study 2 MAE the most (20.8 days). Permutation importance measures model reliance. It cannot establish causation or isolate a feature’s contribution to the gain over a baseline.
 
-Previously published counts included **2,305 Building applications** from 2025-01-01 through
-2025-06-01 and **31,052** from 2020-01-01 through 2025-06-01, inclusive. The Phase 0 audit also
-reported **1,091 complete weeks** through 2026-11-29, averaging **120.02 Building applications**
-and **132.31 applications across all permit types**, with zero empty weeks in both series.
-These aggregates cover part or all of the protected period and were excluded from the development
-model-selection procedure. The separately authorized 2025 backtest ran once with the frozen
-selection. [Phase 0 audit](audit/phase0_audit.md)
+![Study 2 holdout permutation importance measured by the increase in MAE](reports/study2/holdout_permutation_importance.png)
 
-- [Development report](reports/phase4/development_report.md)
-- [Model comparison](reports/phase4/model_comparison.md)
-- [Actual-versus-predicted figure](reports/phase4/actual_vs_predicted.png)
-- [Reporting notebook](notebooks/phase4_forecasting.ipynb)
+## Data & Methodology
 
-## Local setup
+The Seattle snapshot contains 194,564 records. The observation cutoff was December 1, 2026. Regression used chronological splits and admitted training labels only when the 18-month observation window ended before the prediction date. Forecasting counted Building applications in complete Monday–Sunday weeks regardless of later issuance. Model selection used the 2024 rolling backtest, with 2025 reserved for final scoring. [Data provenance](data/README.md) · [Locked analysis plan](analysis_plan.md)
 
-Recommended Python version: 3.12. From the project root (Windows PowerShell):
+## Technical Skills
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
+- **Python and pandas** for snapshot auditing, date validation, and historical workload features.
+- **scikit-learn and XGBoost** for regression, lag-based forecasting, baseline comparisons, and error diagnostics.
+- **Matplotlib, Jupyter, pytest, Ruff, and GitHub Actions** for reporting and reproducible quality checks.
 
-See the [data documentation](data/README.md) for the approved snapshot and source metadata.
+## Key Limitations
 
-## Cleaning, feature generation, and testing
+- **Research design.** Study 2 was designed after Study 1’s protected 2025 H1 results and category errors were known. It ran once on a different period, the retrospective 2024 H2 holdout, with prior descriptive exposure. Earlier aggregate counts also overlapped the forecasting backtest. [Study 2 amendment](docs/study2_amendment.md#4-temporal-validation-and-prior-exposure) · [Forecast evaluation design](reports/phase4/final_report.md#evaluation-design-and-provenance)
+- **Regression coverage and inputs.** Only 2,458 of 2,777 holdout applications (88.5%) received valid issuance within 18 months. The model cannot estimate issuance probability. Elapsed time can include applicant waiting. Historical intake values for permit type, class, ZIP, and estimated cost are unverified and may reflect later revisions. Study 2 uses a retrospective, field-availability assumption.
+- **Peak-week evidence.** Both qualifying peak weeks were underpredicted, and both baselines had lower peak-week MAE. One final year and two peak weeks offer limited evidence for surge planning.
 
-From the project root, with the environment active:
+## Reports & Notebooks
 
-```powershell
-python audit/phase0_audit.py data/raw/Building_Permits_20261202.csv
-python -m src.phase1_cleaning
-jupyter execute notebooks/phase1_cleaning_eda.ipynb --inplace --timeout=180
-python -m src.phase2_features
-python -m src.temporal_splits
-python -m ipykernel install --sys-prefix --name permit-processing-312
-$env:PYTHONUTF8 = "1"
-jupyter execute notebooks/phase3_regression.ipynb --inplace --timeout=180 --kernel_name=permit-processing-312
-python -m ruff check .
-python -m ruff format --check .
-python -m pytest -q
-git diff --check
-```
+Start with the two executed notebooks. Both display saved results and figures.
 
-Both the Phase 0 audit and Phase 1 cleaner verify the CSV size, SHA-256, schema, and unique permit
-numbers before producing outputs. The cleaner writes a local, Git-ignored event file under
-`data/interim/` and a tracked aggregate summary under `reports/`. The notebook reads the approved
-local CSV, reconciles the approved Phase 0 counts, and regenerates all Phase 1 figures. The test
-suite and CI use synthetic fixtures and do not require the raw CSV.
+- [Permit processing time](notebooks/01_permit_processing_time.ipynb) · [EDA report](reports/phase1_cleaning_eda_report.md) · [Study 1 report](reports/phase3_regression_report.md) · [Study 2 holdout](reports/study2/final_report.md) · [Permit-type insights](reports/study2/business_insights.md)
+- [Weekly workload forecasting](notebooks/02_weekly_workload_forecasting.ipynb) · [Final report](reports/phase4/final_report.md) · [Weekly predictions](reports/phase4/final_weekly_predictions.md) · [Provenance](reports/phase4/final_evaluation_provenance.json)
 
-The Phase 2 command always starts from the fingerprint-verified raw snapshot, applies the approved
-Phase 1 cleaning in memory, and reconciles both approved summaries. It writes three local,
-Git-ignored files under `data/processed/`: an eight-column Feature Set A matrix, separate row/label
-metadata, and temporal split assignments. The standalone split command reproduces the assignment
-file from the local metadata. `configs/features.yaml` is the explicit predictor registry;
-`configs/temporal_splits.yaml` preserves the locked regression folds and the Phase 4 forecasting
-dates without implementing forecasting.
+## Reproducibility & Project Structure
 
-The Phase 3 notebooks display saved aggregates and figures. Row-level predictions,
-authorizations, and attempt receipts are Git-ignored under `local/`. These editable local records
-support the record of one authorized evaluation per study. Both protected windows are consumed.
-The Study 2 business-insights command reads those saved predictions, verifies their fingerprint,
-and creates aggregate business outputs plus a Git-ignored private examples table without fitting
-or scoring a model:
+The saved results and consolidated notebooks can be viewed without the raw data. For local development reproduction, use the fingerprint-verified snapshot and fresh ignored scratch paths. Protected evaluations are consumed. [Reproduction guide and notebook history](docs/reproduction.md)
 
-```powershell
-python -m src.study2_business_insights
-```
+[`src/`](src/) and [`tests/`](tests/) hold the implementation and checks. [`configs/`](configs/) and [`audit/`](audit/) record the approved methods and input checks. [`reports/`](reports/) holds saved results, and [`notebooks/`](notebooks/) holds the two executed walkthroughs.
 
-### Reproduce Phase 3 development in scratch directories
+## License
 
-From the project root in PowerShell, with the Python 3.12 environment active, choose a fresh
-run directory and pass all four output options:
-
-```powershell
-$run = "local/phase3-reproductions/run-01"
-python -m src.phase3_regression `
-  --metrics-output "$run/development_metrics.json" `
-  --selection-output "$run/model_selection.json" `
-  --report-output "$run/regression_report.md" `
-  --figure-dir "$run/figures"
-```
-
-For Study 2, use `python -m src.study2_development --output-dir local/study2/reproduction-01`.
-Use a fresh scratch directory for each development run. Both development CLIs reject writes
-that would overwrite the frozen official outputs.
-
-For final results, use the saved reports and notebooks linked above.
-
-### Reproduce Phase 4 development
-
-Use a fresh scratch directory because the official outputs are frozen against overwrite:
-
-```powershell
-$run = "local/phase4-reproductions/run-01"
-python -m src.phase4_forecasting `
-  --metrics-output "$run/development_metrics.json" `
-  --selection-output "$run/model_selection.json" `
-  --comparison-output "$run/model_comparison.md" `
-  --report-output "$run/development_report.md" `
-  --figure-output "$run/actual_vs_predicted.png" `
-  --predictions-output "$run/development_predictions.csv"
-```
-
-The reporting notebook reads the saved development metrics and the fingerprint-verified
-`local/phase4/development_predictions.csv`. Use `python -m src.phase4_final_reporting` to
-regenerate the final report and figure from the saved local evaluation outputs. The final
-notebook uses the published reports and figure. The one-time evaluation receipt is kept under
-`local/phase4/`.
-
-## Roadmap
-
-0. Data Audit
-1. Data Cleaning & EDA
-2. Feature Engineering
-3. Regression Modeling
-4. Time-Series Forecasting
-5. Business Insights & Release
-
-## Limitations
-
-A single snapshot cannot establish historical field availability and may contain later revisions.
-Elapsed time from acceptance to issuance can include City review and time awaiting applicant
-action. The regression target covers applications with valid issuance within 18 months and does
-not predict whether issuance will occur. Phase 1 findings are descriptive, not causal.
+The project uses the [MIT License](LICENSE). The City of Seattle lists the dataset as Public Domain. [Data source and licensing](data/README.md#licensing-and-version-limits)
