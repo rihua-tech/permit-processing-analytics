@@ -55,7 +55,7 @@ lower MAE for Temporary and Tenant Improvement.
 
 **Use for.** Broad applicant expectations and routine intake planning.
 
-**Not for.** Individual issuance deadlines, peak guarantees, or staffing decisions from counts alone.
+**Not for.** Individual issuance deadlines, reliable peak-week prediction, or staffing decisions based on application counts alone.
 
 ## Key Limitations
 
