@@ -55,7 +55,28 @@ folds only, and the studies used different protected windows. Dataset feasibilit
 - Study 2 [development report](reports/study2/development_report.md), [development notebook](notebooks/study2_permit_attributes.ipynb), [holdout report](reports/study2/final_report.md), and [holdout notebook](notebooks/study2_final_evaluation.ipynb)
 - Development reproduction for [Study 1](#reproduce-phase-3-development-in-scratch-directories) and [Study 2](docs/study2_development_workflow.md)
 
-## Phase 4 forecasting development complete
+## How many Building permit applications will arrive next week?
+
+For December 22–28, 2025, the frozen model forecast **97.6** applications and **94** arrived.
+**About 112 applications** is a typical historical week (2020–2023 median, mean 111.6).
+Across the 52 weeks of the 2025 historical final backtest, XGBoost with Feature Set A achieved
+**13.17 MAE**, **12.06% WAPE**, and **+0.13 applications/week** bias (actual minus predicted).
+It reduced MAE by **34.20%** versus Naive in the final test. Against Seasonal Naive, the reduction
+was **3.12% in 2024 development** and **25.71% in the 2025 final test**. Future gains may differ.
+
+The median absolute miss was **11.3 applications** and the P90 was **24.1**. Absolute percentage
+error exceeded 20% in **11 of 52 weeks**. XGBoost underpredicted both weeks with at least 138
+applications, and both baselines had lower peak MAE. The largest overprediction was **47.9**
+applications in the week ending November 16 (121.9 forecast, 74 actual). These historical
+estimates can inform intake planning alongside holiday calendars and known workload changes.
+
+- [Business report](reports/phase4/final_report.md)
+- [Final model comparison](reports/phase4/final_model_comparison.md) and [weekly actuals and predictions](reports/phase4/final_weekly_predictions.md)
+- [Actual-versus-predicted figure](reports/phase4/final_actual_vs_predicted.png)
+- [Final metrics](reports/phase4/final_evaluation_metrics.json) and [evaluation provenance](reports/phase4/final_evaluation_provenance.json)
+- [Executed final evaluation notebook](notebooks/phase4_final_evaluation.ipynb)
+
+## Phase 4 forecasting development
 
 The authorized 2024 rolling development backtest selected the conservative XGBoost model with
 historical-volume Feature Set A. Across 52 next-week forecasts, it achieved **16.84 applications
@@ -76,8 +97,8 @@ Previously published counts included **2,305 Building applications** from 2025-0
 reported **1,091 complete weeks** through 2026-11-29, averaging **120.02 Building applications**
 and **132.31 applications across all permit types**, with zero empty weeks in both series.
 These aggregates cover part or all of the protected period and were excluded from the development
-model-selection procedure. The protected 2025 backtest still requires separate Project Owner
-authorization. [Phase 0 audit](audit/phase0_audit.md)
+model-selection procedure. The separately authorized 2025 backtest ran once with the frozen
+selection. [Phase 0 audit](audit/phase0_audit.md)
 
 - [Development report](reports/phase4/development_report.md)
 - [Model comparison](reports/phase4/model_comparison.md)
@@ -176,8 +197,10 @@ python -m src.phase4_forecasting `
 ```
 
 The reporting notebook reads the saved development metrics and the fingerprint-verified
-`local/phase4/development_predictions.csv`. The final evaluator's authorization gate and
-rolling implementation are covered with synthetic tests.
+`local/phase4/development_predictions.csv`. Use `python -m src.phase4_final_reporting` to
+regenerate the final report and figure from the saved local evaluation outputs. The final
+notebook uses the published reports and figure. The one-time evaluation receipt is kept under
+`local/phase4/`.
 
 ## Roadmap
 
