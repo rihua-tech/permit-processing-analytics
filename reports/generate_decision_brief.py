@@ -327,6 +327,10 @@ def render(output: Path) -> None:
         raise ValueError("The disclosures overlap the source links")
     rule(pdf, MARGIN, footer_rule, MARGIN + WIDTH, footer_rule)
     draw_links(pdf, links, 26)
+    inset = 0.5
+    pdf.setStrokeColor(HexColor("#CBD5E1"))
+    pdf.setLineWidth(0.6)
+    pdf.rect(inset, inset, PAGE_WIDTH - 2 * inset, PAGE_HEIGHT - 2 * inset, stroke=1, fill=0)
     pdf.showPage()
     pdf.save()
 
