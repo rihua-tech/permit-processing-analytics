@@ -8,13 +8,15 @@ How long should applicants plan for a building permit, and how many new applicat
 
 ### Q1. How long will a building permit take to be issued?
 
-**60.0 days was the actual median, and 49.3 days was the median of model predictions.** These summarize the 2024 H2 holdout among Building permits issued within 18 calendar months. Individual estimates vary by application. XGBoost achieved **14.0% lower mean absolute error (MAE)** than Permit-Type Median, and **46.5%** of its predictions were within 30 days of the actual duration.
+**60.0 days was the actual median, and 49.3 days was the median of model predictions.** These summarize the 2024 H2 holdout among Building permits issued within 18 calendar months. XGBoost achieved **14.0% lower mean absolute error (MAE)** than Permit-Type Median, and **46.5%** of its predictions were within 30 days of the actual duration.
 
-| Permit type | Evaluable permits | Actual median | Median of predictions |
-|---|---:|---:|---:|
-| Addition/Alteration | 1,868 | 40.0 days | 35.7 days |
-| New | 473 | 190.0 days | 222.3 days |
-| Tenant Improvement | 78 | 34.0 days | 30.9 days |
+| Permit type | Evaluable permits | Middle 50% (days) | Actual median (days) | Model MAE (days) |
+|---|---:|---:|---:|---:|
+| Addition/Alteration | 1,868 | 2.0–101.2 | 40.0 | 52.9 |
+| New | 473 | 134.0–249.0 | 190.0 | 75.8 |
+| Tenant Improvement | 78 | 19.5–53.0 | 34.0 | 25.4 |
+
+The middle 50% represents the historical interquartile range of observed processing times among evaluable permits, not a model prediction interval.
 
 ### Q2. How many new building permit applications will be received next week?
 
@@ -36,7 +38,7 @@ MAE is the average absolute miss. WAPE expresses total absolute error as a perce
 | Seasonal Naive | 17.7 | 16.2% |
 | XGBoost | **13.2** | **12.1%** |
 
-Study 1 kept the Global Historical Median after calendar and workload models failed to beat it in development. Its protected 2025 H1 test yielded 69.867 days MAE and −0.120 R². Study 2’s improvement is measured against baselines scored on its own holdout. For forecasting, the gain over Seasonal Naive was 3.1% in 2024 development, smaller than in the final backtest.
+Study 1 kept the Global Historical Median after calendar and workload models failed to beat it in development. Its protected 2025 H1 test yielded 69.9 days MAE and −0.120 R². Study 2’s improvement is measured against baselines scored on its own holdout. For forecasting, the gain over Seasonal Naive was 3.1% in 2024 development, smaller than in the final backtest.
 
 ## Business Insights & Recommendations
 
