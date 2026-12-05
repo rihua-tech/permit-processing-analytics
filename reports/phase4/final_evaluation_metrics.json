@@ -1,0 +1,99 @@
+{
+  "attempt_started_at_utc": "2026-12-05T02:35:33.643795+00:00",
+  "prediction_file_sha256": "b28ff62c3b4b74df749c9529a025ac60d01fea8a5f032b197b12f9054d69798c",
+  "results": [
+    {
+      "candidate": {
+        "candidate_id": "naive",
+        "candidate_order": 0,
+        "configuration_id": null,
+        "family": "naive",
+        "feature_set": null,
+        "parameters": {},
+        "simplicity_rank": 0
+      },
+      "metrics": {
+        "actual_total": 5681.0,
+        "bias_actual_minus_predicted": 0.36538461538461536,
+        "largest_peak_shortfall": 37.0,
+        "mae": 20.01923076923077,
+        "peak_bias_actual_minus_predicted": 26.0,
+        "peak_mae": 26.0,
+        "peak_underprediction_rate": 1.0,
+        "peak_weeks": 2,
+        "predicted_total": 5662.0,
+        "wape": 0.18324238690371414,
+        "weeks": 52
+      }
+    },
+    {
+      "candidate": {
+        "candidate_id": "seasonal_naive",
+        "candidate_order": 1,
+        "configuration_id": null,
+        "family": "seasonal_naive",
+        "feature_set": null,
+        "parameters": {},
+        "simplicity_rank": 1
+      },
+      "metrics": {
+        "actual_total": 5681.0,
+        "bias_actual_minus_predicted": 4.153846153846154,
+        "largest_peak_shortfall": 29.0,
+        "mae": 17.73076923076923,
+        "peak_bias_actual_minus_predicted": 27.5,
+        "peak_mae": 27.5,
+        "peak_underprediction_rate": 1.0,
+        "peak_weeks": 2,
+        "predicted_total": 5465.0,
+        "wape": 0.1622953705333568,
+        "weeks": 52
+      }
+    },
+    {
+      "candidate": {
+        "candidate_id": "xgboost_A__conservative",
+        "candidate_order": 2,
+        "configuration_id": "conservative",
+        "family": "xgboost",
+        "feature_set": "A",
+        "parameters": {
+          "colsample_bytree": 0.9,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_child_weight": 5,
+          "n_estimators": 120,
+          "n_jobs": 1,
+          "objective": "reg:squarederror",
+          "reg_lambda": 1.0,
+          "subsample": 0.9,
+          "tree_method": "hist"
+        },
+        "simplicity_rank": 20
+      },
+      "improvement_percent": {
+        "versus_naive": 34.20387363342227,
+        "versus_seasonal_naive": 25.711748863766353
+      },
+      "metrics": {
+        "actual_total": 5681.0,
+        "bias_actual_minus_predicted": 0.13077589181753305,
+        "largest_peak_shortfall": 37.103240966796875,
+        "mae": 13.171878374539888,
+        "peak_bias_actual_minus_predicted": 29.61602783203125,
+        "peak_mae": 29.61602783203125,
+        "peak_underprediction_rate": 1.0,
+        "peak_weeks": 2,
+        "predicted_total": 5674.199653625488,
+        "wape": 0.12056639244430105,
+        "weeks": 52
+      }
+    }
+  ],
+  "scope": "authorized protected 2025 rolling final backtest",
+  "selected_candidate_id": "xgboost_A__conservative",
+  "week_ends": [
+    "2025-01-05",
+    "2025-12-28"
+  ]
+}

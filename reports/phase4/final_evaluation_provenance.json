@@ -1,0 +1,46 @@
+{
+  "attempt_receipt": {
+    "authorization_scope": "execute Phase 4 protected 2025 weekly forecasting backtest once",
+    "model_selection_sha256": "593391ad7baa9582f0ed9ca06009160208e40e4efdcc35bdbcb16cf4c6f917c8",
+    "started_at_utc": "2026-12-05T02:35:33.643795+00:00"
+  },
+  "authorization": {
+    "approved_by": "Project Owner",
+    "approved_on": "2026-12-04",
+    "authorization_scope": "execute Phase 4 protected 2025 weekly forecasting backtest once",
+    "authorization_source": "Project Owner instruction for Issue #5 in the shared workspace conversation",
+    "authorized": true,
+    "configuration_sha256": "4c407b916ad285933efb8843e3357c30885e95f1729c8686f2f2d76bf7dc8842",
+    "methodology_commit": "bb3fe64064bd4ade0b4d1b6fa77ea6c5cc32e2b5",
+    "model_selection_sha256": "593391ad7baa9582f0ed9ca06009160208e40e4efdcc35bdbcb16cf4c6f917c8"
+  },
+  "evaluation_time_software_versions": null,
+  "evaluation_time_software_versions_note": "The evaluator did not record runtime versions in the saved metrics or receipt. The methodology commit contains the pinned requirements.",
+  "input_fingerprints": {
+    "cleaned_events_sha256": "5bc3e0e018b788e36796e93d5a614811872432cdc6509414d5aaa10f89e9ba3e",
+    "configuration_sha256": "4c407b916ad285933efb8843e3357c30885e95f1729c8686f2f2d76bf7dc8842",
+    "model_selection_sha256": "593391ad7baa9582f0ed9ca06009160208e40e4efdcc35bdbcb16cf4c6f917c8",
+    "phase1_summary_sha256": "ff5bf78699c424667ba5a0ab43c511b8a35965c290ab0ad336d7d8055f20a980",
+    "raw_csv_bytes": 103784673,
+    "raw_csv_sha256": "5e792e68aca5440662bac3678334a3a2be782f02618a1cd1dc9602d42e0cfae4",
+    "split_configuration_sha256": "eb28bd423bd7191cc27f891415fb60b7859b0f212eee2c0109d74f12c9764bc5"
+  },
+  "local_artifacts_sha256": {
+    "final_evaluation_attempt.json": "5804baf4e71fc9006baeae62f3c14d88bcbdc6306e3f18a5295b00732bfdb369",
+    "final_evaluation_authorization.json": "228f0146606bd8655774ea54a2673527c6217f634fbc3384fce52894f1cf062e",
+    "final_evaluation_metrics.json": "dcaa2bc892e3f34dabc5f3dd55da43a4a6c7ecebd649eebc5091979be9dd17a0",
+    "final_evaluation_predictions.csv": "b28ff62c3b4b74df749c9529a025ac60d01fea8a5f032b197b12f9054d69798c"
+  },
+  "methodology_commit": "bb3fe64064bd4ade0b4d1b6fa77ea6c5cc32e2b5",
+  "report_generation_software_versions": {
+    "matplotlib": "3.10.6",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "python": "3.12.10"
+  },
+  "scope": "authorized protected 2025 rolling final backtest",
+  "week_ends": [
+    "2025-01-05",
+    "2025-12-28"
+  ]
+}
