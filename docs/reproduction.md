@@ -116,7 +116,33 @@ python -m src.study2_business_insights `
   --examples "local/study2/reproductions/run-01/examples.csv"
 ```
 
-The official reports and figures are already saved. Avoid default reporting destinations that overwrite official files. The [decision brief generator](../reports/generate_decision_brief.py) reads the Markdown brief and supports a scratch `--output` path when run in an environment with ReportLab.
+The official reports and figures are already saved. Avoid default reporting destinations that overwrite official files.
+
+### Render the executive decision brief
+
+The [decision brief generator](../reports/generate_decision_brief.py) reads the
+[Markdown brief](../reports/decision_brief.md) and uses ReportLab. For the approved typography,
+use the static `FiraSans-Regular.ttf`, `FiraSans-Medium.ttf`, and `FiraSans-SemiBold.ttf`
+files from the [Fira Sans font directory](https://github.com/google/fonts/tree/main/ofl/firasans).
+Keep the three files together. Set `BRIEF_FONT_DIR` to that folder, or install the fonts in
+a standard user or system font directory on Windows or Linux. On Linux, the user font
+directory is `$XDG_DATA_HOME/fonts` or `~/.local/share/fonts` by default.
+
+The generator embeds the three Fira Sans faces when it finds them. Without a complete
+installation, it prints a notice and uses the PDF standard Helvetica and Helvetica-Bold
+fonts. The fallback is supplied by the PDF viewer and may wrap text differently.
+An explicitly configured `BRIEF_FONT_DIR` must contain all three files.
+
+This PowerShell example writes a scratch copy from the repository root.
+
+```powershell
+$env:BRIEF_FONT_DIR = "C:\path\to\firasans"
+New-Item -ItemType Directory -Force -Path tmp/pdfs | Out-Null
+python reports/generate_decision_brief.py --output tmp/pdfs/decision_brief.pdf
+```
+
+When replacing the published brief, copy the same generated file to
+`reports/decision_brief.pdf` and to the local root-level `decision_brief.pdf`.
 
 ## Quality checks
 
