@@ -23,8 +23,6 @@
 /audit/phase0_audit.py text eol=crlf
 /configs/features.yaml text eol=crlf
 /configs/temporal_splits.yaml text eol=crlf
-/notebooks/phase3_regression.ipynb text eol=crlf
-/notebooks/study2_permit_attributes.ipynb text eol=crlf
 /reports/phase2_feature_summary.json text eol=crlf
 /src/phase1_cleaning.py text eol=crlf
 /src/phase2_features.py text eol=crlf

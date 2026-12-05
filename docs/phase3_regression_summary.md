@@ -61,7 +61,10 @@ descriptive exposure, and uncertain historical field availability limit operatio
 - The separate 2024 H2 authorization covered one evaluation and post-selection permutation
   diagnostic scoring. See the [Study 2 final report](../reports/study2/final_report.md),
   [holdout metrics](../reports/study2/holdout_metrics.json), and
-  [executed holdout notebook](../notebooks/study2_final_evaluation.ipynb). The notebook displays
+  [executed holdout notebook](https://github.com/rihua-tech/permit-processing-analytics/blob/0739d07416af7de62c2013463bc75c7174fe37b6/notebooks/study2_final_evaluation.ipynb). The notebook displays
   the business figure and links to the companion report and aggregate summary.
 - Phase 3 passed independent final review and received Project Owner approval. The authorized
-  Study 1 2025 H1 and Study 2 2024 H2 evaluations are consumed. Phase 4 remains unauthorized.
+  Study 1 2025 H1 and Study 2 2024 H2 evaluations are consumed. The Project Owner subsequently
+  authorized one Phase 4 protected 2025 forecasting backtest under Issue #5. That backtest is
+  complete and approved, and its authorization is consumed.
+  [Phase 4 final report](../reports/phase4/final_report.md)

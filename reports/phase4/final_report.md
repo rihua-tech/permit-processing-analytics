@@ -43,4 +43,4 @@ Previously published aggregates included **2,305 Building applications** from **
 
 The local one-time attempt receipt and predictions are preserved. The provenance records the authorization, source fingerprints, methodology commit, and software versions measured during report generation. The saved evaluation metrics and receipt contain no evaluation-time runtime version record. The methodology commit pins the evaluation dependencies. [Pinned requirements](../../requirements.txt)
 
-[Final metrics](final_evaluation_metrics.json) · [Evaluation provenance](final_evaluation_provenance.json) · [Executed final notebook](../../notebooks/phase4_final_evaluation.ipynb)
+[Final metrics](final_evaluation_metrics.json) · [Evaluation provenance](final_evaluation_provenance.json) · [Executed final notebook](https://github.com/rihua-tech/permit-processing-analytics/blob/0739d07416af7de62c2013463bc75c7174fe37b6/notebooks/phase4_final_evaluation.ipynb)

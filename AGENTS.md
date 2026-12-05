@@ -6,9 +6,11 @@
 - The Project Owner-approved `docs/study2_amendment.md` and its frozen configuration, `configs/study2_permit_attributes.yaml`, supplement Guide v1.2 and the locked Analysis Plan for Study 2 only. The original optional Feature Set B experiment remains unauthorized.
 - The Study 1 2025 H1 test and Study 2 2024 H2 holdout are both consumed under their separate one-time authorizations. Keep both windows and their results out of further model selection, tuning, or evaluation.
 - Under Issue #5, the Project Owner approved Phase 4 development at methodology commit `bb3fe64064bd4ade0b4d1b6fa77ea6c5cc32e2b5` and authorized one protected 2025 forecasting backtest. The authorization is consumed. Use the saved results for acceptance and preserve the frozen selection and local attempt receipt.
+- Under Issue #6, the Project Owner authorized Phase 5 business interpretation, documentation, portfolio presentation and final quality assurance on branch `phase5/final-delivery`. Use existing verified results only; do not conduct additional research, modeling or protected evaluation.
+- The Project Owner subsequently removed the GitHub Release v1.0.0 requirement. Do not prepare release notes, create release tags or publish a GitHub release, and keep release-related requirements out of the final documentation. All other Phase 5 requirements remain approved.
 - Both regression and weekly time-series forecasting are required in their designated phases. Do not expand the approved scope.
 - Keep the project professional, simple, explainable and reproducible. Do not add unapproved algorithms, infrastructure or dependencies.
-- Stop at each phase gate and obtain explicit reviewer approval before proceeding.
+- Stop at the final portfolio acceptance gate. Project completion requires final acceptance, successful CI, PR merge and closure of Issue #6.
 
 ## Data integrity and temporal rules
 - Treat `data/raw/Building_Permits_20261202.csv` as read-only. Never commit raw or processed datasets, or local reference files.
@@ -30,6 +32,6 @@
 
 ## Git workflow
 - Work on the current phase branch. Keep diffs focused.
-- Do not commit, push, merge, close issues or release without explicit user authorization.
+- Do not commit, push, create or merge a PR, or close Issue #6 without explicit user authorization.
 - Preserve the frozen specifications, aggregate final metrics, and local attempt receipts. Use saved outputs for reporting. Evaluation retries require separate review and explicit fresh Project Owner authorization.
-- Phase 4 passed independent final review with zero critical or major findings and received Project Owner approval. Preserve the accepted forecasting results. Do not rerun the protected evaluation or start Phase 5 without separate authorization.
+- Phase 4 passed independent final review with zero critical or major findings and received Project Owner approval. Preserve the accepted forecasting results. Phase 5 is authorized under Issue #6, but the protected evaluation must not be rerun.
